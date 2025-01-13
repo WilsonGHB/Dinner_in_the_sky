@@ -1,0 +1,324 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #E6EEF5;
+    color: #333;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: inherit; /* Zorg dat ze hetzelfde lettertype gebruiken als de 'body' */
+    color: #333;
+    margin-bottom: 15px;
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+ul, ol {
+    margin-left: 20px;
+    margin-bottom: 20px;
+}
+
+.header {
+    overflow: hidden;
+    background-color: #f1f1f1;
+    padding: 20px 10px;
+    animation: bgColorChange 10s infinite;
+}
+
+@keyframes bgColorChange {
+    0% {
+        background-color: black; /* Start met zwart */
+    }
+    8.33% {
+        background-color: red;
+    }
+    16.66% {
+        background-color: orange;
+    }
+    25% {
+        background-color: yellow;
+    }
+    33.33% {
+        background-color: green;
+    }
+    41.66% {
+        background-color: blue;
+    }
+    50% {
+        background-color: purple;
+    }
+    58.33% {
+        background-color: pink;
+    }
+    66.66% {
+        background-color: cyan;
+    }
+    75% {
+        background-color: magenta;
+    }
+    83.33% {
+        background-color: lime;
+    }
+    91.66% {
+        background-color: lightblue;
+    }
+    100% {
+        background-color: black; /* Terug naar zwart */
+    }
+}
+
+.header a {
+    float: left;
+    color: black;
+    text-align: center;
+    padding: 12px;
+    text-decoration: none;
+    font-size: 18px;
+    line-height: 25px;
+    border-radius: 4px;
+}
+
+.header a.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.header a:hover {
+    background-color: #ddd;
+    color: black;
+}
+
+.header a.active {
+    background-color: #C60808;
+    color: white;
+    border-radius: 20px 0;
+}
+
+.header-right {
+    float: right;
+}
+
+.hero {
+     /* Gelijk aan de breedte van de `.hero` minus de marges */
+    width: 80%; /* Voor consistentie met de huidige breedte */
+    margin-top: 30px;/* Gelijk aan de breedte van de `.hero` minus de marges */
+    width: 80%; /* Voor consistentie met de huidige breedte */
+    margin-left: 202px;
+    margin-right: 202px;
+    position: relative; /* Positioneer de hero-sectie */
+
+    height: 80vh; /* Hero neemt de volledige hoogte in */
+    overflow: hidden; /* Verberg inhoud buiten de grenzen */
+    border: 9px solid #E6EEF5; /* Voeg een rand toe rond de hero */
+    border-radius: 15px; /* Maak de hoeken van de rand afgerond */
+    /* Ruimte rond de hero-sectie */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Voeg een subtiele schaduw toe */
+
+}
+
+.hero-img {
+    height: 100%;
+    -o-object-fit: cover;
+    object-fit: cover;
+    transition: opacity .7s ease-in;
+    width: 100%;
+    z-index: 0;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.hero-content {
+
+    position: absolute; /* Zet de tekst bovenop de afbeelding */
+    z-index: 1; /* Zorg dat deze bovenop elementen met een lagere z-index ligt */
+    text-align: center; /* Centreer de tekst horizontaal */
+    color: white; /* Zorg voor contrast met achtergrond */
+    max-width: 600px;
+    top: 50%; /* Positioneer het in het midden van de container */
+    left: 50%;
+    transform: translate(-50%, -50%); /* Breng de tekst exact in het midden */
+    background-color: rgba(0, 0, 0, 0.5); /* Optioneel: donkere achtergrond om de tekst beter zichtbaar te maken */
+    padding: 20px; /* Voeg wat ruimte rondom de tekst toe */
+    border-radius: 10px;
+{
+    display: block;
+    unicode-bidi: isolate;
+}
+}
+
+.hero-title {
+    color: #E6EEF5;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: .8;
+}
+
+.hero-description {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+
+}
+
+.hero-link-button {
+    display: inline-block;
+    font-size: 1rem;
+    padding: 10px 20px;
+    background-color: #ff5722;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px 0;
+    transition: background-color 0.3s;
+    transition: transform 0.6s;
+
+}
+
+.hero-link-button:hover {
+    background-color: #e64a19;
+    transform: scale(1.2);
+
+}
+
+.content-container {
+    display: flex;
+    justify-content: center
+;
+    max-width: calc(100% - 40px); /* Gelijk aan de breedte van de `.hero` minus de marges */
+    width: 80%; /* Voor consistentie met de huidige breedte */
+    margin: 0 auto;max-width: calc(100% - 40px); /* Gelijk aan de breedte van de `.hero` minus de marges */
+    width: 80%; /* Voor consistentie met de huidige breedte */
+    margin: 0 auto;
+
+}
+
+div.content-container div {
+    margin: 65px;
+    display: inline-block;
+    width:50%;
+    float:left
+
+}
+
+.text-container {
+    border: 6px solid #ffffff;
+    border-radius: 15px;
+    background-color: #BAE0F2;
+
+}
+
+
+.text-title {
+    font-size: 1.4rem; /* Maak de titel groter */
+    font-weight: 700; /* Maak de titel extra dik */
+    color: #000; /* Zwart voor meer nadruk */
+    text-transform: uppercase; /* Optioneel: Maak de tekst volledig in hoofdletters voor meer impact */
+    margin-bottom: 15px; /* Voeg ruimte toe onder de titel */
+    text-align: center;
+
+}
+
+
+.text-description {
+    font-size: 1.4rem; /* Pas de grootte aan, iets groter dan normale tekst */
+    font-weight: 400; /* Normale dikte voor beschrijvingen */
+    color: #000000; /* Gebruik een lichtere kleur om de nadruk te verminderen */
+    line-height: 1.8; /* Grotere regelafstand voor een luchtigere stijl */
+    text-align: justify; /* Optioneel: Align de tekst aan beide zijden */
+}
+
+
+
+
+.image-container {
+
+}
+
+.image-container img {
+        width: 100%; /* Zorgt ervoor dat de afbeelding de volledige breedte benut */
+        height: auto; /* Zorgt ervoor dat de verhoudingen correct blijven */
+        border-radius: 90px 0; /* Neemt dezelfde afgeronde hoeken over indien aanwezig */
+        display: block; /* Zorgt ervoor dat er geen extra witruimte ontstaat */
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+}
+
+.content-container.reverse-order {
+    display: flex;
+    justify-content: center;
+    max-width: calc(100% - 40px); /* Gelijk aan de breedte van de `.hero` minus de marges */
+    width: 80%; /* Voor consistentie met de huidige breedte */
+    margin: 0 auto;max-width: calc(100% - 40px); /* Gelijk aan de breedte van de `.hero` minus de marges */
+    width: 80%; /* Voor consistentie met de huidige breedte */
+    margin: 0 auto;
+}
+
+.footer {
+    background-color: #333; /* Donkere achtergrondkleur */
+    color: #fff; /* Witte tekst */
+    padding: 20px 40px; /* Zorg voor binnenruimte, zodat teksten niet tegen de randen zitten */
+    display: flex; /* Gebruik flexbox voor horizontale plaatsing van de children */
+    justify-content: space-between; /* Verspreid de children: links en rechts uitlijnen */
+    align-items: center; /* Zorg dat de content verticaal gecentreerd staat */
+    flex-wrap: wrap; /* Zorg ervoor dat inhoud naar een nieuwe regel springt als het niet past */
+    min-height: 80px; /* Standaard minimale hoogte voor de footer */
+    box-sizing: border-box; /* Houdt padding binnen de breedte inbegrepen */;
+}
+
+.footer-title {
+    color: #E6EEF5;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.footer a {
+    float: left;
+    color: black;
+    text-align: center;
+    padding: 12px;
+    text-decoration: none;
+    font-size: 18px;
+    line-height: 25px;
+    border-radius: 4px;
+}
+
+.footer a.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.footer a:hover {
+    background-color: #ddd;
+    color: black;
+}
+
+
+
+.footer .footer-center p {
+    font-size: 14px; /* Font-size specifiek voor de paragraaf in footer-center */
+    margin-bottom: 5px; /* Geen ongewenste witruimte boven of onder */
+    line-height: 1.5; /* Mooiere regelhoogte */
+}
+
+.footer .footer-section h3 {
+    font-size: 18px;
+    margin-bottom: 5px; /* Ruimte onder de titel */
+    color: #f0d719; /* Accentkleur */
+}
+
+.footer .footer-section p {
+    font-size: 14px;
+    margin: 5px 0; /* Ruimte tussen paragrafen */
+}
+
+.footer-right {
+    float: right;
+}

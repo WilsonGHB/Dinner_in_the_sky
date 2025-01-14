@@ -1,0 +1,108 @@
+/* Algemene styling */
+body {
+    font-family: Arial, sans-serif;
+    background-image: url('https://cdn.concreteplayground.com/content/uploads/2017/11/dinner-in-the-sky-e1510773222853.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Witte container */
+.combined-box {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    margin: 20px auto;
+}
+
+/* Winkelwagen + Timer container */
+.text-center {
+    display: flex; /* Zet kinderen in flex-modus */
+    align-items: center; /* Centreer de timer verticaal ten opzichte van de tekst */
+    justify-content: center; /* Centreer alles horizontaal */
+}
+
+/* Winkelwagen titel */
+.form-title {
+    font-weight: bold;
+    font-size: 28px;
+    color: #333;
+    margin: 0; /* Zorg dat er geen extra ruimte ontstaat */
+    display: flex; /* Flex display om eenvoudig uit te lijnen (optioneel) */
+    align-items: center; /* Verticaal centreren */
+}
+
+/* Timer box */
+.timer-box {
+    color: #FC5958;
+    margin-top: 20px;
+}
+
+/* Timer (de cijfers) */
+.timer-box span {
+    font-size: 24px; /* Grotere tekst voor de timer */
+    font-weight: bold; /* Vetgedrukt */
+    display: block; /* Zorgt voor een scheiding (blok-element) */
+    margin-bottom: 4px; /* Ruimte onder de timer voordat de tekst begint */
+}
+
+/* Tekst onder de timer */
+#time-remaining-text {
+    font-size: 12px; /* Kleinere tekst */
+    color: #FC5958; /* Grijze kleur voor minder nadruk */
+    margin-top: 0; /* Geen extra ruimte boven de tekst */
+    text-align: center;
+}
+
+/* Klikbare tekst "Wijzig bestelling" */
+.text-link {
+    color: #007bff; /* Blauwe kleur */
+    font-weight: 500; /* Semi-vet */
+    text-decoration: none; /* Geen onderstreping */
+    transition: color 0.2s ease-in-out; /* Voor een animatie bij hover */
+    display: block; /* Links laten uitlijnen */
+    text-align: left;
+}
+
+.text-link:hover {
+    color: #0056b3; /* Donkerder blauw op hover */
+    text-decoration: none;
+}
+
+/* Kleine tekst zoals sectietitels */
+.small-text {
+    font-size: 14px;
+    color: #666; /* Lichtere grijze kleur */
+}
+
+/* Prijsitems */
+.price-item {
+    font-size: 16px; /* Normale prijs tekstgrootte */
+    color: #333;
+}
+
+/* Totaalprijs styling */
+.total {
+    font-size: 18px;
+    font-weight: bold;
+    color: #000;
+}
+
+/* Input velden styling */
+.form-control {
+    border-radius: 5px;
+    box-shadow: none; /* Verwijder standaard schaduw */
+}
+
+button {
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+button:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}

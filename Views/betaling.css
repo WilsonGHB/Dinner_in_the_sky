@@ -1,0 +1,193 @@
+/* Algemene styling */
+body {
+    font-family: Arial, sans-serif;
+    background-image: url('https://cdn.concreteplayground.com/content/uploads/2017/11/dinner-in-the-sky-e1510773222853.jpg'); /* Voeg je gewenste achtergrondafbeelding toe */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    margin: 0;
+    padding: 0;
+    font-size: 16px; /* Standaard lettergrootte toegevoegd */
+    line-height: 1.5; /* Ruimte tussen tekst voor betere leesbaarheid */
+}
+
+/* Witte container met transparant effect */
+.combined-box {
+    background-color: rgba(255, 255, 255, 0.95); /* Iets meer transparantie */
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Subtiele schaduw verbeterd */
+    max-width: 800px; /* Limiteer de maximale breedte */
+    margin: 20px auto; /* Voeg automatische marges toe */
+}
+
+/* Titel met een lijn eronder */
+.form-title {
+    font-weight: bold;
+    font-size: 28px; /* Iets grotere tekst voor de titel */
+    color: #333;
+    text-align: center; /* Gecentreerde titel */
+}
+
+.form-divider {
+    width: 100%; /* Maak lijn iets kleiner dan de container */
+    height: 1px; /* Maak de lijn dikker */
+    background-color: #000000; /* Zwarte kleur */
+    margin: 10px auto 20px; /* Gecentreerde lijn met ruimte */
+}
+
+select {
+    padding: 5px; /* Voeg extra ruimte binnenin de select-box toe */
+    line-height: 1.5; /* Zorg ervoor dat de tekst niet wordt afgesneden */
+}
+
+/* Kleine tekst zoals "Overzicht Betalen" */
+.small-text {
+    font-size: 14px;
+    color: #555; /* Iets lichter grijs dan de standaard tekst */
+    margin-bottom: 10px;
+}
+
+/* Winkelwagen Items */
+.price-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 16px; /* Consistente tekstgrootte */
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd; /* Scheiding tussen items */
+}
+
+.total {
+    padding-top: 15px;
+    font-weight: bold;
+    font-size: 18px; /* Grotere tekst voor het totaal */
+    color: #000000; /* Zwarte kleur voor het totaalbedrag */
+    border-top: 1px solid #ddd; /* Lijn erboven */
+    margin-top: 10px;
+}
+
+/* Styling van de formulier invulvelden */
+.form-control {
+    background-color: #f7f8fa; /* Subtiele grijze achtergrond */
+    border: 1px solid #ddd;    /* Zachtere grijze rand */
+    color: #333;               /* Tekstkleur */
+    height: 40px;              /* Consistente hoogte voor de invoervelden */
+    border-radius: 5px;        /* Licht afgeronde hoeken */
+    padding: 10px;             /* Binnenmarge voor betere ruimte */
+    font-size: 16px;           /* Consistente tekstgrootte */
+}
+
+/* Dropdown-stijl (select) */
+.form-control select {
+    background-color: #f7f8fa;
+    border-radius: 5px;
+    padding: 5px;
+}
+
+/* Speciale focusstijl (wanneer iemand in een veld aan het typen is) */
+.form-control:focus {
+    background-color: #ffffff; /* Witte achtergrond wanneer het veld actief is */
+    border: 1px solid #007bff; /* Blauwe rand om het veld */
+    outline: none;             /* Verwijder standaard blauwe outline van browsers */
+    box-shadow: none; /* Schaduw toegevoegd bij focus */
+}
+
+.form-control:valid {
+    background-color: #ffffff; /* Wit blijven na een geldige invoer */
+    border-color: #28a745;     /* Groene rand bij geldige invoer */
+}
+
+.form-control:invalid {
+    background-color: #D9D9D9; /* Wit blijven bij ongeldige invoer */
+    border-color: #dc3545;     /* Rode rand bij ongeldige invoer */
+}
+
+/* Checkbox-styling */
+.form-check-label a {
+    color: #007bff; /* Blauwe links */
+    text-decoration: none;
+}
+
+.form-check-label a:hover {
+    text-decoration: underline; /* Onderlijning bij hover */
+}
+
+.form-check-label {
+    font-size: 14px;
+    color: #333;
+}
+
+/* Knop stijl */
+button.btn-primary {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 12px;
+    width: 100%;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button.btn-primary:hover {
+    background-color: #0056b3; /* Donkerdere blauwe kleur bij hover */
+    color: #fff;               /* Witte tekst */
+    transform: scale(1.02);    /* Lichte vergroting bij hover */
+}
+
+/* Flex container voor titel en timer */
+.text-center {
+    display: flex;
+    justify-content: space-between; /* Titel links, timer rechts */
+    align-items: center; /* Verticaal centreren */
+    gap: 15px; /* Ruimte tussen de titel en de timer */
+}
+
+/* Timer box styling */
+.timer-box {
+
+}
+
+/* Timer tekst (grote cijfers) */
+.timer-box #timer {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #FC5958;
+    display: block;
+}
+
+/* Timer onderste tekst */
+.timer-box #time-remaining-text {
+    font-size: 0.8rem;
+    color: #FC5958;
+}
+
+/* Responsiviteit voor kleinere schermen */
+@media (max-width: 768px) {
+    .small-text {
+        font-size: 13px; /* Iets kleinere tekst voor mobiel */
+    }
+    .form-control {
+        height: 36px; /* Kleinere hoogte van het invoerveld */
+    }
+    button.btn-primary {
+        font-size: 14px; /* Kleiner lettertype voor knoppen */
+    }
+    .form-title {
+        font-size: 24px; /* Iets kleinere titel op mobiel */
+    }
+    .form-divider {
+        width: 70%; /* Maak lijn iets breder op kleine schermen */
+    }
+    .text-center {
+        flex-direction: column; /* Titel en timer onder elkaar */
+        align-items: center; /* Centreer beide elementen */
+        gap: 10px; /* Ruimte tussen titel en timer */
+    }
+
+    .timer-box {
+        margin-top: 10px;
+        width: 100%; /* Timer neemt volledige breedte */
+    }
+}

@@ -30,49 +30,22 @@ ul, ol {
     overflow: hidden;
     background-color: #f1f1f1;
     padding: 20px 10px;
-    animation: bgColorChange 10s infinite;
+    animation: bgColorChange 24s infinite;
 }
 
 @keyframes bgColorChange {
-    0% {
+    25% {
         background-color: black; /* Start met zwart */
     }
-    8.33% {
+    50% {
         background-color: red;
     }
-    16.66% {
+    75% {
         background-color: orange;
     }
-    25% {
-        background-color: yellow;
-    }
-    33.33% {
-        background-color: green;
-    }
-    41.66% {
-        background-color: blue;
-    }
-    50% {
-        background-color: purple;
-    }
-    58.33% {
-        background-color: pink;
-    }
-    66.66% {
-        background-color: cyan;
-    }
-    75% {
-        background-color: magenta;
-    }
-    83.33% {
-        background-color: lime;
-    }
-    91.66% {
-        background-color: lightblue;
-    }
     100% {
-        background-color: black; /* Terug naar zwart */
-    }
+        background-color: yellow;
+    } /* Sluit de animatie af met een accolade */
 }
 
 .header a {
@@ -148,10 +121,8 @@ ul, ol {
     background-color: rgba(0, 0, 0, 0.5); /* Optioneel: donkere achtergrond om de tekst beter zichtbaar te maken */
     padding: 20px; /* Voeg wat ruimte rondom de tekst toe */
     border-radius: 10px;
-{
     display: block;
     unicode-bidi: isolate;
-}
 }
 
 .hero-title {
@@ -281,7 +252,7 @@ div.content-container div {
 
 .footer a {
     float: left;
-    color: black;
+    color: #ffffff;
     text-align: center;
     padding: 12px;
     text-decoration: none;
@@ -311,7 +282,7 @@ div.content-container div {
 .footer .footer-section h3 {
     font-size: 18px;
     margin-bottom: 5px; /* Ruimte onder de titel */
-    color: #f0d719; /* Accentkleur */
+    color: #ffffff; /* Accentkleur */
 }
 
 .footer .footer-section p {

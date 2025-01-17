@@ -92,6 +92,8 @@ select {
     box-shadow: none; /* Schaduw toegevoegd bij focus */
 }
 
+
+
 .form-control:valid {
     background-color: #ffffff; /* Wit blijven na een geldige invoer */
     border-color: #28a745;     /* Groene rand bij geldige invoer */

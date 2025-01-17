@@ -10,7 +10,7 @@
           integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="betaling.css">
+    <link rel="stylesheet" href="../css/betaling.css">
     <script src="https://kit.fontawesome.com/244845d4fe.js" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -49,7 +49,7 @@
                             </div>
                             <div class="total d-flex justify-content-between mt-3 pt-3 border-top">
                                 <span><strong>Totaal</strong></span>
-                                <span><strong>€155,00</strong></span>
+                                <span><strong> € 155,00</strong></span>
                             </div>
                         </div>
 
@@ -280,7 +280,7 @@
                                 <div class="form-check mb-3">
                                     <input type="checkbox" id="terms" class="form-check-input" required>
                                     <label for="terms" class="form-check-label">
-                                        Ik ga akkoord met de <a href="#">Algemene Voorwaarden</a>.
+                                        Ik ga akkoord met de <a href="#">Algemenen Voorwaarden</a>.
                                     </label>
                                 </div>
 
@@ -301,6 +301,6 @@
         integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
         crossorigin="anonymous"></script>
 <!-- Externe JavaScript -->
-<script src="phone-validation.js"></script>
+<script src="../js/phone-validation.js"></script>
 </body>
 </html>

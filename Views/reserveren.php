@@ -4,8 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reserveringspagina - Dinner in the Sky</title>
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@3.2.0/dist/fullcalendar.min.css" rel="stylesheet" />
+
     <!-- CSS -->
-    <link rel="stylesheet" href="css/reserveer.css">
+    <link rel="stylesheet" href="../css/reserveer.css">
     <!-- Bootstrap (optioneel) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
@@ -19,6 +21,8 @@
     <!-- Rechter Container -->
     <div class="right-container">
         <!-- Content Wrapper -->
+        <!-- Aan het begin van de body of in de .right-container -->
+
         <div class="content-wrapper">
             <!-- H1 als Header -->
             <h1 class="site-header">
@@ -79,19 +83,30 @@
             <div class="agenda-container">
                 <!-- Linkerkant (agenda) -->
                 <div class="agenda-left">
-                    <div class="agenda-navigation">
-                        <!-- Linkerknop -->
-                        <div class="nav-button nav-button-left">
-                            <button>Vorige</button>
-                        </div>
-                        <!-- Midden tekst -->
-                        <div class="nav-text">
-                            <p>April 2023</p>
-                        </div>
-                        <!-- Rechterknop -->
-                        <div class="nav-button nav-button-right">
-                            <button>Volgende</button>
-                        </div>
+                    <div id="calendar"></div>
+
+                    <div class="react-calendar__navigation">
+                        <!-- Vorige knop -->
+                        <button aria-label="Vorige maand" class="react-calendar__navigation__arrow react-calendar__navigation__prev-button">
+                            <div class="prev-month-button">
+                                <img alt="Vorige" src="/path-to-left-arrow.svg" width="12" height="12">
+                                <span>April</span>
+                            </div>
+                        </button>
+
+                        <!-- Huidige maand label -->
+                        <button aria-label="Huidige maand" class="react-calendar__navigation__label">
+                            <span class="react-calendar__navigation__label__labelText">Mei 2025</span>
+                        </button>
+
+                        <!-- Volgende knop -->
+                        <button aria-label="Volgende maand" class="react-calendar__navigation__arrow react-calendar__navigation__next-button">
+                            <div class="next-month-button">
+                                <span>Juni</span>
+                                <img alt="Volgende" src="/path-to-right-arrow.svg" width="12" height="12">
+                            </div>
+                        </button>
+                    </div>
 
                     </div>
                     <div class="calendar">
@@ -162,5 +177,10 @@
         </div>
     </div>
 </div>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<!-- FullCalendar JS -->
+<script src="https://cdn.jsdelivr.net/npm/moment@2.29.1/moment.min.js"></script> <!-- Vereist voor FullCalendar -->
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@3.2.0/dist/fullcalendar.min.js"></script>
+<script src="../js/reserveer.js"></script>
 </body>
 </html>

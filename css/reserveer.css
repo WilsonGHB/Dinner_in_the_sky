@@ -189,55 +189,55 @@ h4.underline::after {
     background-color: #13406D; /* Blauwe kleur voor actieve verbindingslijn */
 }
 
-/* Algemene container */
-.agenda-container {
-    border-radius: 1.5rem; /* Afgeronde hoeken */
-    overflow: hidden; /* Verberg inhoud die buiten de randen valt */
-    background-color: rgb(255, 255, 255); /* Witte achtergrond */
-    margin-bottom: 2rem; /* Ruimte aan de onderkant */
-    box-shadow: rgba(36, 141, 193, 0.15) 0px 4px 0px; /* Subtiele schaduwrand */
-    display: flex; /* Flex layout */
-    flex-direction: row; /* Plaatst de linker- en rechterkolommen naast elkaar */
-}
+/*!* Algemene container *!*/
+/*.agenda-container {*/
+/*    border-radius: 1.5rem; !* Afgeronde hoeken *!*/
+/*    overflow: hidden; !* Verberg inhoud die buiten de randen valt *!*/
+/*    background-color: rgb(255, 255, 255); !* Witte achtergrond *!*/
+/*    margin-bottom: 2rem; !* Ruimte aan de onderkant *!*/
+/*    box-shadow: rgba(36, 141, 193, 0.15) 0px 4px 0px; !* Subtiele schaduwrand *!*/
+/*    display: flex; !* Flex layout *!*/
+/*    flex-direction: row; !* Plaatst de linker- en rechterkolommen naast elkaar *!*/
+/*}*/
 
-/* Linkerkolom (agenda) */
-.agenda-left {
-    width: 100%;
-}
+/*!* Linkerkolom (agenda) *!*/
+/*.agenda-left {*/
+/*    width: 100%;*/
+/*}*/
 
-/* Titel van de linker kolom */
-.agenda-left h5 {
-    font-size: 1.2rem; /* Iets grotere textgrootte */
-    font-weight: 600; /* Bold titel */
-    margin-bottom: 1rem; /* Ruimte onder de titel */
-    color: #248dc1; /* Blauwachtige kleur voor de titel */
-}
-
-
-.agenda-navigation {
-    background-color: rgb(255, 255, 255); /* Zorg voor een witte achtergrond */
-    border-bottom: 1px dashed rgb(137, 140, 141); /* Onderrand met stippels */
-    padding: 0.5rem 0.25rem; /* Voeg interne marges toe, vooral verticaal */
-    display: flex; /* Gebruik Flexbox om elementen horizontaal te rangschikken */
-    align-items: center; /* Verticale uitlijning van items binnen de container */
-    margin-bottom: 0.5rem; /* Zorg voor een kleine verticale ruimte eronder */
-    height: 44px; /* Houd de hoogte consistent */
-}
-
-/* Style voor knoppen */
+/*!* Titel van de linker kolom *!*/
+/*.agenda-left h5 {*/
+/*    font-size: 1.2rem; !* Iets grotere textgrootte *!*/
+/*    font-weight: 600; !* Bold titel *!*/
+/*    margin-bottom: 1rem; !* Ruimte onder de titel *!*/
+/*    color: #248dc1; !* Blauwachtige kleur voor de titel *!*/
+/*}*/
 
 
-/* Hover-effect voor knoppen */
-.agenda-container .navigation button:hover {
-    background-color: #1b6a96; /* Donkerder blauwe tint bij hover */
-}
+/*.agenda-navigation {*/
+/*    background-color: rgb(255, 255, 255); !* Zorg voor een witte achtergrond *!*/
+/*    border-bottom: 1px dashed rgb(137, 140, 141); !* Onderrand met stippels *!*/
+/*    padding: 0.5rem 0.25rem; !* Voeg interne marges toe, vooral verticaal *!*/
+/*    display: flex; !* Gebruik Flexbox om elementen horizontaal te rangschikken *!*/
+/*    align-items: center; !* Verticale uitlijning van items binnen de container *!*/
+/*    margin-bottom: 0.5rem; !* Zorg voor een kleine verticale ruimte eronder *!*/
+/*    height: 44px; !* Houd de hoogte consistent *!*/
+/*}*/
 
-/* Styling voor de tekst in het midden */
-.agenda-container .navigation span {
-    font-weight: bold;
-    font-size: 16px;
-    color: #333; /* Donkere kleur voor leesbaarheid */
-}
+/*!* Style voor knoppen *!*/
+
+
+/*!* Hover-effect voor knoppen *!*/
+/*.agenda-container .navigation button:hover {*/
+/*    background-color: #1b6a96; !* Donkerder blauwe tint bij hover *!*/
+/*}*/
+
+/*!* Styling voor de tekst in het midden *!*/
+/*.agenda-container .navigation span {*/
+/*    font-weight: bold;*/
+/*    font-size: 16px;*/
+/*    color: #333; !* Donkere kleur voor leesbaarheid *!*/
+/*}*/
 
 /* Kalendersectie binnen de agendakolom */
 .calendar {
@@ -282,22 +282,23 @@ h4.underline::after {
 }
 
 
-/* Navigatieknop links/rechts */
-.nav-button {
-    flex: 0 0 auto; /* Minimale breedte */
-}
+/*!* Navigatieknop links/rechts *!*/
+/*.nav-button {*/
+/*    flex: 0 0 auto; !* Minimale breedte *!*/
+/*}*/
 
-.nav-button button {
-    background-color: rgb(36, 141, 193);
-    color: rgb(255, 255, 255);
-    font-size: 0.625rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    padding: 0.375rem 0.625rem;
-    border-radius: 0.75rem;
-    display: flex;
-}
+/*.nav-button button {*/
+/*    background-color: rgb(36, 141, 193);*/
+/*    color: rgb(255, 255, 255);*/
+/*    font-size: 0.625rem;*/
+/*    font-weight: 600;*/
+/*    text-transform: uppercase;*/
+/*    letter-spacing: 0.5px;*/
+/*    padding: 0.375rem 0.625rem;*/
+/*    border-radius: 0.75rem;*/
+/*    display: flex;*/
+/*}*/
+
 
 .image-grid {
     display: grid; /* Gebruik grid-layout */
@@ -332,6 +333,113 @@ h4.underline::after {
     height: 100%;
 }
 
+/* Algemene styling voor de kalendercontainer */
+.calendar-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* Navigatiebalk */
+.react-calendar__navigation {
+    background-color: rgb(255, 255, 255);
+    border-bottom: 1px dashed rgb(137, 140, 141);
+    padding: 0.5rem 0.25rem;
+    display: flex;
+    -webkit-box-align: center;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    height: 44px;
+}
+
+/* Vorige en volgende knoppen */
+.react-calendar__navigation__arrow {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    font-weight: bold;
+    color: #13406D;
+    transition: color 0.3s, background-color 0.3s;
+}
+
+.react-calendar__navigation__arrow img {
+    margin-right: 0.25rem;
+}
+
+.react-calendar__navigation__arrow:hover {
+    color: #fff;
+    background-color: #13406D;
+    border-radius: 4px;
+    padding: 0.25rem 0.5rem;
+}
+
+/* Huidige maand label */
+.react-calendar__navigation__label {
+    flex-grow: 1;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #333;
+    background: transparent;
+    border: none;
+}
+
+/* Styling voor de tekst van `labelText` */
+.react-calendar__navigation__label__labelText {
+    color: #555;
+    font-size: 1rem;
+    text-transform: capitalize; /* Zorg voor een normale tekststijl gebaseerd op de taal */
+}
+
+/* Specifieke styling voor de knoppen (div met tekst) */
+.prev-month-button, .next-month-button {
+    display: flex;
+    align-items: center;
+    font-size: 0.875rem;
+    font-weight: bold;
+    text-transform: capitalize; /* Zorg voor hoofdlettergebruik afhankelijk van de taal */
+    color: #13406D;
+}
+
+.prev-month-button img, .next-month-button img {
+    margin-left: 0.25rem;
+    width: 14px;
+    height: 14px;
+}
+
+/* Hover effect voor de prev en next container (extra) */
+.prev-month-button:hover, .next-month-button:hover {
+    color: #fff; /* Witte tekst op hover */
+}
+
+/* Responsive gedrag aanpassen (voor mobiele apparaten) */
+@media (max-width: 768px) {
+    .calendar-container {
+        max-width: 100%; /* Neem volledige breedte op een kleiner scherm */
+    }
+
+    .react-calendar__navigation {
+        flex-wrap: wrap;
+        padding: 0.5rem;
+    }
+
+    .prev-month-button, .next-month-button {
+        font-size: 0.75rem;
+    }
+
+    .react-calendar__navigation__label {
+        font-size: 0.875rem;
+        padding: 0.5rem 0;
+    }
+}
 
 
 /* Midden tekst */
@@ -343,15 +451,45 @@ h4.underline::after {
     color: #333; /* Donkere tekstkleur */
 }
 
-/* Responsiveness voor mobiele apparaten */
-@media (max-width: 768px) {
-    .progress-container {
-        grid-template-columns: auto 1fr auto 1fr auto 1fr auto; /* Blijf mobielvriendelijk */
+/* Stijlen voor schermen kleiner dan of gelijk aan 960px */
+@media (max-width: 960px) {
+    /* Linkercontainer verbergen */
+    .left-container {
+        display: none; /* Linkercontainer wordt niet weergegeven */
     }
-    .circle {
-        width: 30px; /* Kleiner formaat voor de cirkels */
-        height: 30px; /* Zorg dat het evenredig kleiner wordt */
-        font-size: 1rem; /* Verklein het lettertype van de cirkels */
+
+    /* Rechtercontainer vult de volledige breedte */
+    .right-container {
+        width: 100%; /* Neem de volledige breedte van het scherm in */
+    }
+
+    /* Hoofdcontainer stapelt inhoud verticaal */
+    .main-container {
+        display: flex;
+        flex-direction: column; /* Inhoud onder elkaar plaatsen */
     }
 }
+
+/* Stijlen voor schermen kleiner dan of gelijk aan 768px */
+@media (max-width: 768px) {
+    /* Progress-container aanpassen voor mobiele apparaten */
+    .progress-container {
+        display: flex; /* Gebruik flexbox layout */
+        flex-wrap: wrap; /* Breek naar volgende */
+    }
+
+    /* Responsiveness voor mobiele apparaten */
+    @media (max-width: 768px) {
+        .progress-container {
+            grid-template-columns: auto 1fr auto 1fr auto 1fr auto; /* Blijf mobielvriendelijk */
+        }
+
+        .circle {
+            width: 30px; /* Kleiner formaat voor de cirkels */
+            height: 30px; /* Zorg dat het evenredig kleiner wordt */
+            font-size: 1rem; /* Verklein het lettertype van de cirkels */
+        }
+    }
+}
+
 

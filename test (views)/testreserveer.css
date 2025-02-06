@@ -1,0 +1,74 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+    background-color: #f9f9f9;
+}
+
+h1, h2 {
+    color: #333;
+}
+
+.tafels-container {
+    display: grid; /* Gebruik grid voor tafels in twee rijen */
+    grid-template-columns: 1fr 1fr; /* Twee verticale kolommen */
+    gap: 30px; /* Ruimte tussen tafels */
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.round-table {
+    width: 200px; /* Diameter van de tafel */
+    height: 200px; /* Diameter van de tafel */
+    position: relative; /* Voor absolute plaatsing binnen deze container */
+    background-color: #f0f0f0; /* Kleur van de tafel */
+    border-radius: 50%; /* Maakt de tafel rond */
+    margin: 50px auto; /* Centrer tafel in de pagina */
+}
+
+.round-table h2 {
+    position: absolute;
+    top: -30px;
+    font-size: 18px;
+    color: #555;
+}
+
+/* Stoelen rondom de tafel */
+.chair {
+    width: 40px; /* Breedte van een stoel */
+    height: 40px; /* Hoogte van een stoel */
+    position: absolute; /* Voor absolute plaatsing */
+    background-color: #ccc; /* Kleur van een stoel */
+    border-radius: 50%; /* Maakt de stoel rond */
+    transform: translate(-50%, -50%); /* Zorgt ervoor dat het midden van de stoel wordt geplaatst */
+}
+
+/* Bezet = Rood */
+.chair.occupied {
+    background-color: #ff6347; /* Rood voor bezette stoelen */
+}
+
+/* Stoelen tegenover elkaar */
+/* Noord (boven) */
+/* Noord (boven) */
+/* Noord (boven) */
+.chair:nth-child(1) {
+    top: calc(50% - 80px * 1); /* Hoek: 0° */
+    left: 50%;
+}
+
+.chair:nth-child(2) {
+    top: 50%;
+    left: calc(50% + 80px * 1); /* Hoek: 90° */
+}
+
+.chair:nth-child(3) {
+    top: calc(50% + 80px * 1); /* Hoek: 180° */
+    left: 50%;
+}
+
+.chair:nth-child(4) {
+    top: 50%;
+    left: calc(50% - 80px * 1); /* Hoek: 270° */
+}

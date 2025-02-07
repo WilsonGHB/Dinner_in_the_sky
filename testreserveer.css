@@ -5,6 +5,7 @@ body, html {
     height: 100%;
     width: 100%;
     font-family: Arial, sans-serif, Helvetica, sans-serif; /* Gebruik nette fallback-lettertypen */
+    background-color: #D8EDF8;
 }
 
 /* De hoofdcontainer */
@@ -12,6 +13,7 @@ body, html {
     display: flex; /* Flex layout voor linker en rechter container */
     height: 100vh; /* Hoogte vult de volledige viewport */
     width: 100%; /* Volledige breedte van de pagina */
+    background-color: #D8EDF8;
 }
 
 /* Linker container */
@@ -51,6 +53,29 @@ body, html {
     margin: 0 auto; /* Centreer de content horizontaal */
     padding: 0px 3rem; /* Binnenruimte aan de linker- en rechterzijde */
     box-sizing: border-box;
+}
+
+select {
+    position: relative;
+    appearance: none;
+    background-color: transparent;
+    border: solid 1px #ffffff;
+    border-radius: 0px 8px;
+    padding: 0.75em 2rem 0.75rem 1.25em;
+    margin: 0px;
+    width: 80%;
+    font-family: inherit;
+    font-size: 1rem;
+    font-style: italic;
+    font-weight: 600;
+    color: rgb(0, 0, 0);
+    cursor: pointer; /* Cursor verandert in pointer */
+    line-height: inherit;
+    outline: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffffff'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E"); /* Voeg pijl-icoon toe */
+    background-repeat: no-repeat;
+    background-position: right 1rem center; /* Pijltje rechts */
+    background-size: 1rem; /* Grootte van de pijl */
 }
 
 /* Algemene styling voor h1 met class .site-header */
@@ -189,55 +214,29 @@ h4.underline::after {
     background-color: #13406D; /* Blauwe kleur voor actieve verbindingslijn */
 }
 
-/*!* Algemene container *!*/
-/*.agenda-container {*/
-/*    border-radius: 1.5rem; !* Afgeronde hoeken *!*/
-/*    overflow: hidden; !* Verberg inhoud die buiten de randen valt *!*/
-/*    background-color: rgb(255, 255, 255); !* Witte achtergrond *!*/
-/*    margin-bottom: 2rem; !* Ruimte aan de onderkant *!*/
-/*    box-shadow: rgba(36, 141, 193, 0.15) 0px 4px 0px; !* Subtiele schaduwrand *!*/
-/*    display: flex; !* Flex layout *!*/
-/*    flex-direction: row; !* Plaatst de linker- en rechterkolommen naast elkaar *!*/
-/*}*/
+/* Algemene container */
+.agenda-container {
+    border-radius: 1.5rem; /* Afgeronde hoeken */
+    overflow: hidden; /* Verberg inhoud die buiten de randen valt */
+    background-color: rgb(255, 255, 255); /* Witte achtergrond */
+    margin-bottom: 2rem; /* Ruimte aan de onderkant */
+    box-shadow: rgba(36, 141, 193, 0.15) 0px 4px 0px; /* Subtiele schaduwrand */
+    display: flex; /* Flex layout */
+    flex-direction: row; /* Plaatst de linker- en rechterkolommen naast elkaar */
+    width: 100%;
+}
 
-/*!* Linkerkolom (agenda) *!*/
-/*.agenda-left {*/
-/*    width: 100%;*/
-/*}*/
+/* Linkerkolom (agenda) */
+.agenda-left {
+    width: 100%;
+}
 
-/*!* Titel van de linker kolom *!*/
-/*.agenda-left h5 {*/
-/*    font-size: 1.2rem; !* Iets grotere textgrootte *!*/
-/*    font-weight: 600; !* Bold titel *!*/
-/*    margin-bottom: 1rem; !* Ruimte onder de titel *!*/
-/*    color: #248dc1; !* Blauwachtige kleur voor de titel *!*/
-/*}*/
-
-
-/*.agenda-navigation {*/
-/*    background-color: rgb(255, 255, 255); !* Zorg voor een witte achtergrond *!*/
-/*    border-bottom: 1px dashed rgb(137, 140, 141); !* Onderrand met stippels *!*/
-/*    padding: 0.5rem 0.25rem; !* Voeg interne marges toe, vooral verticaal *!*/
-/*    display: flex; !* Gebruik Flexbox om elementen horizontaal te rangschikken *!*/
-/*    align-items: center; !* Verticale uitlijning van items binnen de container *!*/
-/*    margin-bottom: 0.5rem; !* Zorg voor een kleine verticale ruimte eronder *!*/
-/*    height: 44px; !* Houd de hoogte consistent *!*/
-/*}*/
-
-/*!* Style voor knoppen *!*/
-
-
-/*!* Hover-effect voor knoppen *!*/
-/*.agenda-container .navigation button:hover {*/
-/*    background-color: #1b6a96; !* Donkerder blauwe tint bij hover *!*/
-/*}*/
-
-/*!* Styling voor de tekst in het midden *!*/
-/*.agenda-container .navigation span {*/
-/*    font-weight: bold;*/
-/*    font-size: 16px;*/
-/*    color: #333; !* Donkere kleur voor leesbaarheid *!*/
-/*}*/
+/* Rechterkolom (filters en andere content) */
+.agenda-right {
+    width: 100%;
+    background-color: #144F6B;
+    color: #fff;
+}
 
 /* Kalendersectie binnen de agendakolom */
 .calendar {
@@ -250,12 +249,6 @@ h4.underline::after {
     align-items: center; /* Verticaal centreren */
 }
 
-/* Rechterkolom (filters en andere content) */
-.agenda-right {
-    width: 100%;
-    background-color: #144F6B;
-    color: #fff;
-}
 
 /* Titel van de rechterkolom (filter sectie) */
 .filter-title {
@@ -274,30 +267,133 @@ h4.underline::after {
     box-sizing: border-box; /* Zorgt ervoor dat padding en border bij de totale hoogte en breedte van het element worden opgeteld */
 }
 
+/* Style de kalendercontainer */
+#calendar {
+    width: 100%; /* Laat de kalender volledig de breedte innemen van zijn omhulsel */
+    max-width: 435px; /* Optioneel: Beperk de breedte van de kalender */
+    margin: 0px; /* Centrer horizontaal in het moeder-element als dat gewenst is */
+    height: 500px; /* Of pas de hoogte aan naar je behoefte */
+    padding: 10px; /* Wat padding voor mooiere lay-out */
+    background-color: #f9f9f9; /* Optioneel: Geef de achtergrond van de kalender een kleur */
+    border: 1px solid #ddd; /* Optioneel: Voeg een rand toe voor visuele structuur */
+    border-radius: 0px; /* Rond de hoeken af */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Voeg een lichte schaduw toe */
+}
 
+/* Header stijlen */
+.fc-toolbar {
+    background-color: transparent; /* Blauw achtergrond */
+    color: red; /* Witte tekst */
+    border: none; /* Verwijder eventuele randen */
+}
 
-/* Tekst binnen de rechterkolom */
-.agenda-right p {
+.fc-toolbar-title {
+    font-size: 18px; /* Vergroot de titel */
+    font-weight: bold; /* Zet de titel vetgedrukt */
+    color: black; /* Maak de titeltekst wit */
+}
+
+/* Stijl de knoppen */
+.fc-toolbar-chunk .fc-button {
+    background-color: rgb(36, 141, 193);; /* Blauwe knoppen */
+    color: white; /* Witte tekst */
+    border-radius: 8px; /* Maak de knoppen afgerond */
+    padding: 5px 10px;
+    font-weight: bold;
+    border: none;
+}
+.fc-toolbar-chunk .fc-button:hover {
+    background-color: #0056b3; /* Donkerder blauw bij hover */
+    color: #fff; /* Witte tekst blijft */
+    border-color: #1b6a96;
+}
+
+/* Achtergrondkleur voor weekenddagen */
+.fc-day-sun,
+.fc-day-sat {
+    background-color: #f8f9fa; /* Zachtgrijze achtergrond */
+}
+
+/* Kleur voor gewone dagen */
+.fc-daygrid-day {
+    background-color: #ffffff; /* Witte achtergrond */
+    color: #000; /* Zwarte tekst */
+    border:  1px solid #1b6a96;
+    justify-content: center; /* Horizontaal centreren */
+    align-items: center;
 
 }
 
+.fc-daygrid-day-number {
+    color: #000000; /* Stel hier de gewenste kleur in (bijvoorbeeld blauw) tekst! */
+    font-size: 1rem; /* Extra: Pas de grootte van de cijfers aan, indien nodig */
+    font-weight: bold; /* Maak de cijfers vetgedrukt */
+        display: inline-block; /* Zorgt ervoor dat de cijferinhoud als een blokje wordt weergegeven */
+        width: 30px; /* Breedte van de cirkel */
+        height: 30px; /* Hoogte van de cirkel (gelijk aan breedte voor perfecte cirkel) */
+        line-height: 30px; /* Zorg dat de tekst verticaal gecentreerd is */
+        text-align: center; /* Zorg dat de tekst horizontaal gecentreerd is */
+        border: 2px solid #1b6a96; /* Gekleurde rand (pas de kleur aan naar wens) */
+        border-radius: 50%; /* Maakt het een cirkel */
+        background-color: transparent; /* Laat de achtergrond van de cirkel transparant */
+        margin: 8px auto; /* Voegt ruimte rondom het cijfer toe */
+    }
 
-/*!* Navigatieknop links/rechts *!*/
-/*.nav-button {*/
-/*    flex: 0 0 auto; !* Minimale breedte *!*/
-/*}*/
+.fc-daygrid-day {
+    border-radius: 140px; /* Stel hier de gewenste afgeronde hoeken in */
+    background-color: #ffffff; /* Optioneel: Pas de achtergrondkleur van de dagvakken aan */
+}
 
-/*.nav-button button {*/
-/*    background-color: rgb(36, 141, 193);*/
-/*    color: rgb(255, 255, 255);*/
-/*    font-size: 0.625rem;*/
-/*    font-weight: 600;*/
-/*    text-transform: uppercase;*/
-/*    letter-spacing: 0.5px;*/
-/*    padding: 0.375rem 0.625rem;*/
-/*    border-radius: 0.75rem;*/
-/*    display: flex;*/
-/*}*/
+.fc-daygrid-day-number {
+
+    font-size: 1rem; /* Optioneel: Pas ook de grootte van de cijfers aan als dat nodig is */
+    display: inline-block; /* Zorg dat de padding effectief wordt toegepast */
+}
+
+.fc .fc-daygrid-day-number {
+    padding: 0px;
+    position: relative;
+    z-index: 4;
+    text-decoration: none !important; /* Haalt de onderstreping weg */
+
+}
+
+/* Kleur voor events */
+.fc-event {
+    background-color: #28a745; /* Groen als voorbeeld */
+    color: white; /* Witte tekst voor events */
+    border: none; /* Geen rand rond de events */
+    font-size: 14px; /* Grotere tekst voor events */
+    border-radius: 5px; /* Maak events mooi afgerond */
+}
+
+/* Hover-effect voor aangewezen dagen */
+.fc-daygrid-day:hover {
+    background-color: transparent; /* Lichtblauw hover effect */
+}
+
+/* Vandaag markeren */
+.fc-day-today {
+    background-color: transparent; /* Lichtblauwe achtergrond voor vandaag */
+}
+
+.fc-daygrid-day.past-date  {
+    border: none; /* Verwijder cirkel */
+    color: #ccc; /* Grijze tekst voor niet-beschikbare datums */
+    pointer-events: none; /* Niet klikbaar maken */
+}
+
+/* Verwijder hover-stijl voor oude datums */
+.fc-daygrid-day.past-date:hover {
+    background-color: transparent; /* Geen hover-achtergrond */
+    cursor: default; /* Standaard cursor (geen handje/muiswijzer) */
+}
+
+
+/* Event kleur bij hover */
+.fc-event:hover {
+    background-color: #218838; /* Donkerder groen bij hover */
+}
 
 
 .image-grid {
@@ -333,112 +429,41 @@ h4.underline::after {
     height: 100%;
 }
 
-/* Algemene styling voor de kalendercontainer */
-.calendar-container {
-    max-width: 600px;
-    margin: 0 auto;
-    background-color: white;
-    border: 1px solid #ddd;
+/* Algemeen voor de dynamische sessieblokken */
+.session-block {
+    margin: 1rem 0;
+    padding: 1rem;
+    background-color: #f9f9f9;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
 }
 
-/* Navigatiebalk */
-.react-calendar__navigation {
-    background-color: rgb(255, 255, 255);
-    border-bottom: 1px dashed rgb(137, 140, 141);
-    padding: 0.5rem 0.25rem;
-    display: flex;
-    -webkit-box-align: center;
-    align-items: center;
+/* Stijlen voor blokken Lunch en Diner */
+.session-block h3 {
+    font-size: 1.2rem;
     margin-bottom: 0.5rem;
-    height: 44px;
-}
-
-/* Vorige en volgende knoppen */
-.react-calendar__navigation__arrow {
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.875rem;
-    font-weight: bold;
-    color: #13406D;
-    transition: color 0.3s, background-color 0.3s;
-}
-
-.react-calendar__navigation__arrow img {
-    margin-right: 0.25rem;
-}
-
-.react-calendar__navigation__arrow:hover {
-    color: #fff;
-    background-color: #13406D;
-    border-radius: 4px;
-    padding: 0.25rem 0.5rem;
-}
-
-/* Huidige maand label */
-.react-calendar__navigation__label {
-    flex-grow: 1;
-    text-align: center;
-    font-size: 1rem;
-    font-weight: bold;
     color: #333;
-    background: transparent;
-    border: none;
 }
 
-/* Styling voor de tekst van `labelText` */
-.react-calendar__navigation__label__labelText {
-    color: #555;
-    font-size: 1rem;
-    text-transform: capitalize; /* Zorg voor een normale tekststijl gebaseerd op de taal */
+.session-block .timeslot {
+    margin: 0.5rem 0;
+    padding: 8px;
+    background-color: #ffffff;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-/* Specifieke styling voor de knoppen (div met tekst) */
-.prev-month-button, .next-month-button {
-    display: flex;
-    align-items: center;
-    font-size: 0.875rem;
-    font-weight: bold;
-    text-transform: capitalize; /* Zorg voor hoofdlettergebruik afhankelijk van de taal */
-    color: #13406D;
+.session-block .timeslot:hover {
+    background-color: #e8f0f7;
 }
 
-.prev-month-button img, .next-month-button img {
-    margin-left: 0.25rem;
-    width: 14px;
-    height: 14px;
+#sessions-container {
+    width: 100%; /* Breder maken om te voorkomen dat het "springt" */
+    min-height: 50px; /* Zorg ervoor dat de hoogte voldoende is (optioneel) */
 }
 
-/* Hover effect voor de prev en next container (extra) */
-.prev-month-button:hover, .next-month-button:hover {
-    color: #fff; /* Witte tekst op hover */
-}
-
-/* Responsive gedrag aanpassen (voor mobiele apparaten) */
-@media (max-width: 768px) {
-    .calendar-container {
-        max-width: 100%; /* Neem volledige breedte op een kleiner scherm */
-    }
-
-    .react-calendar__navigation {
-        flex-wrap: wrap;
-        padding: 0.5rem;
-    }
-
-    .prev-month-button, .next-month-button {
-        font-size: 0.75rem;
-    }
-
-    .react-calendar__navigation__label {
-        font-size: 0.875rem;
-        padding: 0.5rem 0;
-    }
+.fc-theme-standard td, .fc-theme-standard th {
+     border: none;
 }
 
 
@@ -449,6 +474,80 @@ h4.underline::after {
     font-size: 1rem;
     font-weight: bold;
     color: #333; /* Donkere tekstkleur */
+}
+
+
+/* Algemene mediastijl voor schermen van 1440px breedte */
+@media (max-width: 1440px) {
+    .left-container {
+        max-width: 500px; /* Iets compactere breedte voor de linkercontainer */
+    }
+
+    .right-container {
+        width: calc(100% - 500px); /* Pas de breedte aan op basis van de linkercontainer */
+    }
+
+    .content-wrapper {
+        max-width: 850px; /* Beperk de maximale breedte van de content */
+    }
+
+    #calendar {
+        max-width: 400px; /* Beperk de breedte van de kalender */
+        height: 450px; /* Zorg voor een iets kleinere hoogte */
+    }
+}
+
+/* Specifieke mediastijl voor schermen van 1024px breedte */
+@media (max-width: 1024px) {
+    .left-container {
+        max-width: 400px; /* Verminder de breedte van de linkercontainer */
+    }
+
+    .right-container {
+        width: calc(100% - 400px); /* Pas de breedte van de rechtercontainer aan */
+    }
+
+    .content-wrapper {
+        max-width: 750px; /* Beperk de breedte van de content meer */
+    }
+
+    #calendar {
+        max-width: 350px; /* Verklein de breedte van de kalender */
+        height: 400px; /* Zorg ook hier voor een kleinere hoogte */
+    }
+}
+
+/* Style aanpassingen onder 1024px indien nodig */
+@media (max-width: 960px) {
+    /* Wanneer de breedte kleiner is, verbergen we de linkercontainer */
+    .left-container {
+        display: none; /* Verberg de linkercontainer */
+    }
+
+    .right-container {
+        width: 100%; /* Laat de rechtercontainer de volledige breedte gebruiken */
+    }
+
+    .content-wrapper {
+        max-width: 90%; /* Gebruik een flexibele breedte voor kleinere schermen */
+    }
+
+    #calendar {
+        width: 100%; /* Laat kalender de volledige breedte nemen */
+        height: auto; /* Laat de hoogte automatisch schalen */
+    }
+}
+
+/* Responsiveness voor mobiele apparaten */
+@media (max-width: 768px) {
+    .progress-container {
+        grid-template-columns: auto 1fr auto 1fr auto 1fr auto; /* Blijf mobielvriendelijk */
+    }
+    .circle {
+        width: 30px; /* Kleiner formaat voor de cirkels */
+        height: 30px; /* Zorg dat het evenredig kleiner wordt */
+        font-size: 1rem; /* Verklein het lettertype van de cirkels */
+    }
 }
 
 /* Stijlen voor schermen kleiner dan of gelijk aan 960px */
@@ -466,30 +565,6 @@ h4.underline::after {
     /* Hoofdcontainer stapelt inhoud verticaal */
     .main-container {
         display: flex;
-        flex-direction: column; /* Inhoud onder elkaar plaatsen */
+        flex-direction: row; /* Inhoud onder elkaar plaatsen */
     }
 }
-
-/* Stijlen voor schermen kleiner dan of gelijk aan 768px */
-@media (max-width: 768px) {
-    /* Progress-container aanpassen voor mobiele apparaten */
-    .progress-container {
-        display: flex; /* Gebruik flexbox layout */
-        flex-wrap: wrap; /* Breek naar volgende */
-    }
-
-    /* Responsiveness voor mobiele apparaten */
-    @media (max-width: 768px) {
-        .progress-container {
-            grid-template-columns: auto 1fr auto 1fr auto 1fr auto; /* Blijf mobielvriendelijk */
-        }
-
-        .circle {
-            width: 30px; /* Kleiner formaat voor de cirkels */
-            height: 30px; /* Zorg dat het evenredig kleiner wordt */
-            font-size: 1rem; /* Verklein het lettertype van de cirkels */
-        }
-    }
-}
-
-

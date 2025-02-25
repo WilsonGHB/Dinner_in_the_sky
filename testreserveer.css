@@ -236,6 +236,7 @@ h4.underline::after {
     width: 100%;
     background-color: #144F6B;
     color: #fff;
+    padding-left: 10px;
 }
 
 /* Kalendersectie binnen de agendakolom */
@@ -253,7 +254,7 @@ h4.underline::after {
 /* Titel van de rechterkolom (filter sectie) */
 .filter-title {
     border-bottom: 1px dashed rgb(36, 141, 193); /* Onderlijn met stippels in een blauwe kleur */
-    padding: 0px 1.5rem; /* Geen verticale ruimte (boven/onder), horizontale ruimte van 1.5rem (links/rechts) */
+    padding: 0px 0px; /* Geen verticale ruimte (boven/onder), horizontale ruimte van 1.5rem (links/rechts) */
     display: flex; /* Maakt er een flex-container van */
     -webkit-box-align: center; /* Legacy: Centreert items verticaal (voor oudere browsers) */
     align-items: center; /* Moderne versie: Verticale centrering */
@@ -274,7 +275,7 @@ h4.underline::after {
     margin: 0px; /* Centrer horizontaal in het moeder-element als dat gewenst is */
     height: 500px; /* Of pas de hoogte aan naar je behoefte */
     padding: 10px; /* Wat padding voor mooiere lay-out */
-    background-color: #f9f9f9; /* Optioneel: Geef de achtergrond van de kalender een kleur */
+    background-color: #ffffff; /* Optioneel: Geef de achtergrond van de kalender een kleur */
     border: 1px solid #ddd; /* Optioneel: Voeg een rand toe voor visuele structuur */
     border-radius: 0px; /* Rond de hoeken af */
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Voeg een lichte schaduw toe */
@@ -474,6 +475,112 @@ h4.underline::after {
     font-size: 1rem;
     font-weight: bold;
     color: #333; /* Donkere tekstkleur */
+}
+
+
+/* Verwijder de achtergrondkleur voor geselecteerde datum */
+.fc .fc-daygrid-day.fc-day-selected {
+    background-color: transparent !important;
+}
+
+/* Verwijder de hover-stijl */
+.fc .fc-daygrid-day:hover {
+    background-color: transparent !important;
+}
+
+/* Verwijder de achtergrondkleur voor de huidige dag */
+.fc .fc-day-today {
+    background-color: transparent !important;
+}
+
+.fc .fc-highlight {
+  background: transparent;
+}
+
+.fc-daygrid-day-number:hover {
+    transition-duration: 1s;
+    transition-timing-function: ease-in-out;
+  background-color: #144F6B; /* donker blauwe kleur */
+  color: #FFFFFF; /* witte kleur voor de cijfers */
+}
+
+
+
+.fc-daygrid-day-number:active {
+    transition: background-color 0s; /* geen overgang bij normale staat */
+  background-color: #1b6a96;
+  color: #ffffff;
+}
+
+.fc-daygrid-day-number {
+  cursor: pointer;
+}
+
+.fc-daygrid-day-number.selected {
+    background-color: #03055B; /* een donkere blauwe kleur */
+}
+
+.session-block {
+    background-color: #5c8585; /* achtergrondkleur */
+    border: 1px solid #ccc; /* rand */
+    border-radius: 5px; /* afronding */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* schaduw */
+}
+
+.session-block .timeslot {
+    margin: 0.5rem 0;
+    padding: 8px;
+    background-color: #ffffff;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+
+.block-container {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    margin-bottom: 2rem;
+}
+
+.block {
+    border-radius: 24px;
+    background-color: rgb(255, 255, 255);
+    text-align: center;
+    font-size: 1.25rem;
+    padding: 1rem;
+    box-shadow: rgba(36, 141, 193, 0.15) 0px 4px 0px;
+    transition: box-shadow 0.2s, background-color 0.2s, margin-top 0.2s, margin-bottom 0.2s;
+    user-select: none;
+    cursor: pointer;
+}
+
+/*.block-container  {*/
+/*    border-radius: 24px;*/
+/*    background-color: rgb(255, 255, 255);*/
+/*    text-align: center;*/
+/*    font-size: 1.25rem;*/
+/*    padding: 1rem;*/
+/*    box-shadow: rgba(36, 141, 193, 0.15) 0px 4px 0px;*/
+/*    transition: box-shadow 0.2s, background-color 0.2s, margin-top 0.2s, margin-bottom 0.2s;*/
+/*    user-select: none;*/
+/*    cursor: pointer;*/
+/*}*/
+
+
+.block-title {
+    font-size: 1rem;
+    color: rgb(35, 31, 32);
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+}
+
+
+.block-subtitle {
+    font-size: 1rem;
+    color: rgb(36, 141, 193);
+    margin-bottom: 0rem;
+    font-weight: 400;
 }
 
 

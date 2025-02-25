@@ -42,6 +42,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Initialiseer de kalender via FullCalendar
     var calendar = new FullCalendar.Calendar(calendarEl, {
+        locale: 'nl',
         initialView: 'dayGridMonth', // Kies een standaardweergave (maandweergave)
         headerToolbar: { // Stel navigatiebalk in
             left: 'prev', // Knoppen links
@@ -92,42 +93,31 @@ document.addEventListener('DOMContentLoaded', function () {
             cocktail: sessions.cocktail[selectedDate] || []
         };
 
-        // Verwijder alle vorige sessieblokken
-        sessionsContainer.innerHTML = '';
+        // Loop door de blokken en vul ze met de juiste informatie
+        const blockContainer = document.querySelector('.block-container');
+        const blocks = blockContainer.querySelectorAll('.block');
 
-        // Loop door de sessies en voeg de tijdslots toe
-        Object.keys(availableSessions).forEach(sessionType => {
-            const times = availableSessions[sessionType];
+        blocks.forEach((block, index) => {
+            const blockTitle = block.querySelector('.block-title');
+            const blockSubtitles = block.querySelectorAll('.block-subtitle');
 
-            if (times.length > 0) {
-                // Maak een blok voor deze sessie (lunch, diner, tapas, cocktail)
-                const sessionBlock = document.createElement('div');
-                sessionBlock.classList.add('session-block');
-
-                // Voeg een titel voor het blok toe (bijv. Lunch, Diner, enz.)
-                const title = document.createElement('h3');
-                title.textContent = sessionType.charAt(0).toUpperCase() + sessionType.slice(1);
-                sessionBlock.appendChild(title);
-
-                // Voeg de tijdslots toe
-                times.forEach(time => {
-                    const timeslot = document.createElement('div');
-                    timeslot.classList.add('timeslot');
-                    timeslot.textContent = time;
-                    sessionBlock.appendChild(timeslot);
-                });
-
-                // Voeg het blok toe aan de container
-                sessionsContainer.appendChild(sessionBlock);
+            switch (index) {
+                case 0:
+                    blockTitle.textContent = 'Lunch';
+                    blockSubtitles[0].textContent = `Welkom ${availableSessions.lunch[0]}`;
+                    blockSubtitles[1].textContent = `Take-off ${availableSessions.lunch[1]}`;
+                    break;
+                case 1:
+                    blockTitle.textContent = 'Dinner';
+                    blockSubtitles[0].textContent = `Welkom ${availableSessions.dinner[0]}`;
+                    blockSubtitles[1].textContent = `Take-off ${availableSessions.dinner[1]}`;
+                    break;
+                case 2:
+                    blockTitle.textContent = 'Cocktail & Tapas';
+                    blockSubtitles[0].textContent = `Welkom ${availableSessions.cocktail[0]}`;
+                    blockSubtitles[1].textContent = `Take-off ${availableSessions.tapas[0]}`;
+                    break;
             }
         });
-
-        // Als er geen sessies beschikbaar zijn voor deze datum, toon dan een bericht
-        if (sessionsContainer.innerHTML === '') {
-            const noSessionsMessage = document.createElement('p');
-            noSessionsMessage.textContent = 'Geen sessies beschikbaar voor deze datum.';
-            sessionsContainer.appendChild(noSessionsMessage);
-        }
     }
 });
-

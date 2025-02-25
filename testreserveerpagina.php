@@ -10,6 +10,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+    <script src='https://cdn.jsdelivr.net/npm/@fullcalendar/core/locales/nl.global.min.js'></script>
 </head>
 <body>
 <div class="main-container">
@@ -110,6 +111,23 @@
             <div id="sessions-container">
                 <!-- Dynamisch geladen blokken komen hier -->
             </div>
+
+            <div class="block-container">
+                <div class="block">
+                    <div class="block-title">Lunch</div>
+                    <div class="block-subtitle">Welkom 11:30</div>
+                    <div class="block-subtitle">Take-off 12:30</div>
+                </div>
+                <div class="block">
+                    <div class="block-title">Dinner</div>
+                    <div class="block-subtitle">Welkom 18:00</div>
+                    <div class="block-subtitle">Take-off 19:00</div>
+                </div>
+                <div class="block">
+                    <div class="block-title">Cocktail & Tapas</div>
+                    <div class="block-subtitle">Welkom 20:00</div>
+                    <div class="block-subtitle">Take-off 21:00</div>
+                </div>
 
             </div>
 

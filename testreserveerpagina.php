@@ -98,10 +98,10 @@
                     <!-- Uitklapmenu -->
                     <label for="menu">Kies een categorie:</label>
                     <select id="menu" name="menu">
+                        <option value="all">Alle Sessies</option> <!-- Nieuwe optie voor alle sessies -->
                         <option value="dinner">Dinner</option>
                         <option value="lunch">Lunch</option>
-                        <option value="tapas">Tapas</option>
-                        <option value="cocktail">Cocktail</option>
+                        <option value="cocktail & tapas">Cocktail & Tapas</option>
                     </select>
 
             </div>
@@ -112,75 +112,93 @@
                 <!-- Dynamisch geladen blokken komen hier -->
             </div>
 
+            <h4 class="underline" data-text="kies-sessie" style="display: none;">Kies een sessie</h4>
+
             <div class="block-container">
-                <div class="block">
+                <div id="lunch-block" class="block" style="display: none;">
                     <div class="block-title">Lunch</div>
                     <div class="block-subtitle">Welkom 11:30</div>
                     <div class="block-subtitle">Take-off 12:30</div>
                 </div>
-                <div class="block">
-                    <div class="block-title">Dinner</div>
+                <div id="dinner1-block" class="block" style="display: none;">
+                    <div class="block-title">Dinner 1</div>
                     <div class="block-subtitle">Welkom 18:00</div>
                     <div class="block-subtitle">Take-off 19:00</div>
                 </div>
-                <div class="block">
+                <div id="dinner2-block" class="block" style="display: none;">
+                    <div class="block-title">Dinner 2</div>
+                    <div class="block-subtitle">Welkom 19:30</div>
+                    <div class="block-subtitle">Take-off 20:30</div>
+                </div>
+                <div id="cocktail-tapas-block" class="block" style="display: none;">
                     <div class="block-title">Cocktail & Tapas</div>
                     <div class="block-subtitle">Welkom 20:00</div>
                     <div class="block-subtitle">Take-off 21:00</div>
                 </div>
-
             </div>
 
+            <h4 class="underline" id="chooseGuestsText" style="display: none;">Kies aantal Gasten</h4>
+
+            <div class="button-container" style="display: none;">
+                <button id="decreaseBtn" class="button-decrease" onclick="changeGuestCount(-1)">-</button>
+                <div id="guestCountDisplay">1</div>
+                <button id="increaseBtn" class="button-increase" onclick="changeGuestCount(1)">+</button>
+            </div>
+
+            <a href="index.php" id="gaVerderButton" class="custom-button" style="display: none;">Ga verder</a>
 
 
-<!--            <div class="image-grid">-->
-<!--                <!-- Afbeeldingen met wrappers en inner-divs -->-->
-<!--                <div class="wrapper-div">-->
-<!--                    <div class="inner-div">-->
-<!--                        <img src="https://picsum.photos/200/300?random=1" alt="Afbeelding 1">-->
-<!--                    </div>-->
-<!--                </div>-->
-<!--                <div class="wrapper-div">-->
-<!--                    <div class="inner-div">-->
-<!--                        <img src="https://picsum.photos/200/300?random=2" alt="Afbeelding 2">-->
-<!--                    </div>-->
-<!--                </div>-->
-<!--                <div class="wrapper-div">-->
-<!--                    <div class="inner-div">-->
-<!--                        <img src="https://picsum.photos/200/300?random=3" alt="Afbeelding 3">-->
-<!--                    </div>-->
-<!--                </div>-->
-<!--                <div class="wrapper-div">-->
-<!--                    <div class="inner-div">-->
-<!--                        <img src="https://picsum.photos/200/300?random=4" alt="Afbeelding 4">-->
-<!--                    </div>-->
-<!--                </div>-->
-<!--                <div class="wrapper-div">-->
-<!--                    <div class="inner-div">-->
-<!--                        <img src="https://picsum.photos/200/300?random=5" alt="Afbeelding 5">-->
-<!--                    </div>-->
-<!--                </div>-->
-<!--                <div class="wrapper-div">-->
-<!--                    <div class="inner-div">-->
-<!--                        <img src="https://picsum.photos/200/300?random=6" alt="Afbeelding 6">-->
-<!--                    </div>-->
-<!--                </div>-->
-<!--                <div class="wrapper-div">-->
-<!--                    <div class="inner-div">-->
-<!--                        <img src="https://picsum.photos/200/300?random=7" alt="Afbeelding 7">-->
-<!--                    </div>-->
-<!--                </div>-->
-<!--                <div class="wrapper-div">-->
-<!--                    <div class="inner-div">-->
-<!--                        <img src="https://picsum.photos/200/300?random=8" alt="Afbeelding 8">-->
-<!--                    </div>-->
-<!--                </div>-->
-<!--                <div class="wrapper-div">-->
-<!--                    <div class="inner-div">-->
-<!--                        <img src="https://picsum.photos/200/300?random=9" alt="Afbeelding 9">-->
-<!--                    </div>-->
-<!--                </div>-->
-<!--            </div>-->
+
+
+            <div class="sc-81e23321-0-hqbGXP">
+                        <div class="image-grid">
+                <div class="wrapper-div">
+                    <div class="inner-div">
+                        <img src="https://picsum.photos/200/300?random=1" alt="Afbeelding 1">
+                    </div>
+                </div>
+                <div class="wrapper-div">
+                    <div class="inner-div">
+                        <img src="https://picsum.photos/200/300?random=2" alt="Afbeelding 2">
+                    </div>
+                </div>
+                <div class="wrapper-div">
+                    <div class="inner-div">
+                        <img src="https://picsum.photos/200/300?random=3" alt="Afbeelding 3">
+                    </div>
+                </div>
+                <div class="wrapper-div">
+                    <div class="inner-div">
+                        <img src="https://picsum.photos/200/300?random=4" alt="Afbeelding 4">
+                    </div>
+                </div>
+                <div class="wrapper-div">
+                    <div class="inner-div">
+                        <img src="https://picsum.photos/200/300?random=5" alt="Afbeelding 5">
+                    </div>
+                </div>
+                <div class="wrapper-div">
+                    <div class="inner-div">
+                        <img src="https://picsum.photos/200/300?random=6" alt="Afbeelding 6">
+                    </div>
+                </div>
+                <div class="wrapper-div">
+                    <div class="inner-div">
+                        <img src="https://picsum.photos/200/300?random=7" alt="Afbeelding 7">
+                    </div>
+                </div>
+                <div class="wrapper-div">
+                    <div class="inner-div">
+                        <img src="https://picsum.photos/200/300?random=8" alt="Afbeelding 8">
+                    </div>
+                </div>
+                <div class="wrapper-div">
+                    <div class="inner-div">
+                        <img src="https://picsum.photos/200/300?random=9" alt="Afbeelding 9">
+                    </div>
+                </div>
+            </div>
+
 
         </div>
     </div>

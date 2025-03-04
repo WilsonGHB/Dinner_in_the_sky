@@ -68,7 +68,7 @@ select {
     font-size: 1rem;
     font-style: italic;
     font-weight: 600;
-    color: rgb(0, 0, 0);
+    color: rgb(255, 255, 255); /* Witte tekstkleur */
     cursor: pointer; /* Cursor verandert in pointer */
     line-height: inherit;
     outline: none;
@@ -76,6 +76,11 @@ select {
     background-repeat: no-repeat;
     background-position: right 1rem center; /* Pijltje rechts */
     background-size: 1rem; /* Grootte van de pijl */
+}
+
+select option {
+    color: rgb(0, 0, 0); /* Zwarte tekstkleur voor opties */
+    background-color: rgb(255, 255, 255); /* Witte achtergrondkleur voor opties */
 }
 
 /* Algemene styling voor h1 met class .site-header */
@@ -155,7 +160,7 @@ select {
 
 /* Actieve cirkel */
 .step.active .circle {
-    background-color: #13406D; /* Blauwe kleur voor actieve stappen */
+    background-color: #248dc2; /* Blauwe kleur voor actieve stappen */
     color: white; /* Witte tekst wordt behouden */
 }
 
@@ -177,7 +182,7 @@ select {
 
 /* Lijnen die stappen verbinden */
 .line {
-    height: 5px; /* Dikte van de verbindingslijn */
+    height: 2px; /* Dikte van de verbindingslijn */
     width: 100%; /* De lijn vult automatisch de beschikbare ruimte */
     background-color: #d3d3d3; /* Standaard grijze kleur voor inactieve lijnen */
     transition: background-color 0.3s ease; /* Zachte overgang bij statuswijziging */
@@ -211,7 +216,7 @@ h4.underline::after {
 
 /* Actieve lijn (wanneer een stap actief is) */
 .step.active + .line {
-    background-color: #13406D; /* Blauwe kleur voor actieve verbindingslijn */
+    background-color: #248dc2; /* Blauwe kleur voor actieve verbindingslijn */
 }
 
 /* Algemene container */
@@ -359,6 +364,12 @@ h4.underline::after {
 
 }
 
+.fc-daygrid-day-number.selected {
+    background-color: #0061bf; /* Desired color for selected state */
+    color: #ffffff; /* Desired text color for selected state */
+}
+
+
 /* Kleur voor events */
 .fc-event {
     background-color: #28a745; /* Groen als voorbeeld */
@@ -378,14 +389,29 @@ h4.underline::after {
     background-color: transparent; /* Lichtblauwe achtergrond voor vandaag */
 }
 
-.fc-daygrid-day.past-date  {
+.fc-daygrid-day.past-date {
+    color: #ccc; /* Grijze tekst voor niet-beschikbare datums */
+    background-color: #f0f0f0; /* Lichte achtergrondkleur */
+    border: none; /* Geen border */
+    pointer-events: none; /* Niet klikbaar maken */
+    opacity: 0.5; /* Minder zichtbaar maken */
+}
+
+.fc-daygrid-day-number.past-date {
     border: none; /* Verwijder cirkel */
     color: #ccc; /* Grijze tekst voor niet-beschikbare datums */
     pointer-events: none; /* Niet klikbaar maken */
 }
 
 /* Verwijder hover-stijl voor oude datums */
-.fc-daygrid-day.past-date:hover {
+.fc-daygrid-day.past-date:hover,
+.fc-daygrid-day-number.past-date:hover {
+    background-color: transparent; /* Geen hover-achtergrond */
+    cursor: default; /* Standaard cursor (geen handje/muiswijzer) */
+}
+/* Verwijder hover-stijl voor oude datums */
+.fc-daygrid-day.past-date:hover,
+.fc-daygrid-day-number.past-date:hover {
     background-color: transparent; /* Geen hover-achtergrond */
     cursor: default; /* Standaard cursor (geen handje/muiswijzer) */
 }
@@ -508,9 +534,9 @@ h4.underline::after {
 }
 
 .fc-daygrid-day-number:hover {
-    transition-duration: 1s;
+    transition-duration: 0.3s;
     transition-timing-function: ease-in-out;
-  background-color: #144F6B; /* donker blauwe kleur */
+  background-color: #1b6a96; /* donker blauwe kleur */
   color: #FFFFFF; /* witte kleur voor de cijfers */
 }
 
@@ -527,7 +553,7 @@ h4.underline::after {
 }
 
 .fc-daygrid-day-number.selected {
-    background-color: #03055B; /* een donkere blauwe kleur */
+    background-color: #1b6a96; /* een donkere blauwe kleur */
 }
 
 .session-block {
@@ -593,6 +619,14 @@ h4.underline::after {
     font-weight: 400;
 }
 
+.block.active .block-subtitle {
+    color: #fff; /* Witte kleur voor actieve ondertitel */
+}
+
+.block.active .block-title {
+    color: #ffffff; /* Blauwe kleur voor actieve titel */
+}
+
 .fc-theme-standard .fc-scrollgrid {
     border: none;
 }
@@ -610,8 +644,12 @@ h4.underline::after {
 }
 
 .block.active {
-    border: 2px solid #000; /* Zwarte rand als voorbeeld */
-    background-color: #f0f0f0; /* Lichte achtergrondkleur als voorbeeld */
+    background-color: #248DC1; /* Lichte achtergrondkleur als voorbeeld */
+}
+
+.block:hover {
+    transform: scale(1.05); /* Vergroot het blok een beetje */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Voeg een schaduw toe voor een zwevend effect */
 }
 
 .button-container {
@@ -692,17 +730,26 @@ button {
 
 .custom-button {
     display: inline-block;
-    background-color: #1b6a96;
+    background-color: #248dc2;
     color: white;
     text-decoration: none;
     padding: 12px 24px;
     font-size: 16px;
     text-align: center;
     transition: background-color 0.3s ease;
-    width: 30%;
+    width: 20%;
     margin-top: 24px;
+    margin-bottom: 48px; /* Voeg meer ruimte toe aan de onderkant */
     border-radius: 48px;
+    box-shadow: rgba(36, 141, 193, 0.15) 0px 4px 0px;
 }
+
+
+
+
+
+
+
 
 @keyframes fadeIn {
     from {

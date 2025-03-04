@@ -1,0 +1,131 @@
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+}
+
+.main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #d9edf8;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+/* Heading Styles */
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+/* Info Section Styles */
+.main-container div {
+    margin-bottom: 0;
+}
+
+.main-container p {
+    font-size: 18px;
+    color: #555;
+}
+
+/* Seating Chart Styles */
+#seating-chart {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.table {
+    width: 150px;
+    height: 150px;
+    background: linear-gradient(135deg, #d9edf8, #b0d4e8, #80b8d8);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.table-number {
+    position: absolute;
+    bottom: 9px;
+    left: 15px;
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 1px 11px;
+    border-radius: 5px;
+    font-size: 12px;
+    margin-left: 31px;
+}
+
+.seat-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);  /* Arrange seats in 2x2 grid */
+    gap: 5px;
+}
+
+.seat {
+    background-color: #fff;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 50%;  /* Make seats round */
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+}
+
+.seat.reserved {
+    background-color: red;
+    color: #fff;
+}
+
+/* Guest Assignments Styles */
+.guest-grid {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    margin-bottom: 1rem;
+    padding-top: 15px;
+}
+
+.guest-assignment {
+    border-radius: 24px;
+    background-color: rgb(255, 255, 255);
+    text-align: center;
+    font-size: 1.25rem;
+    padding: 1rem;
+    box-shadow: rgba(36, 141, 193, 0.15) 0px 4px 0px;
+    transition: box-shadow 0.2s, background-color 0.2s, margin-top 0.2s, margin-bottom 0.2s;
+    user-select: none;
+}
+
+/* Guest Count Button Styles */
+.button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.button-decrease, .button-increase, .custom-button {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.button-decrease:hover, .button-increase:hover, .custom-button:hover {
+    background-color: #0056b3;
+}
+
+#guestCountDisplay {
+    font-size: 18px;
+    font-weight: bold;
+}

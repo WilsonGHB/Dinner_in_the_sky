@@ -28,24 +28,8 @@ ul, ol {
 
 .header {
     overflow: hidden;
-    background-color: #f1f1f1;
+    background-color: rgb(20, 79, 107);
     padding: 20px 10px;
-    animation: bgColorChange 24s infinite;
-}
-
-@keyframes bgColorChange {
-    25% {
-        background-color: black; /* Start met zwart */
-    }
-    50% {
-        background-color: red;
-    }
-    75% {
-        background-color: orange;
-    }
-    100% {
-        background-color: yellow;
-    } /* Sluit de animatie af met een accolade */
 }
 
 .header a {
@@ -80,26 +64,20 @@ ul, ol {
 }
 
 .hero {
-     /* Gelijk aan de breedte van de `.hero` minus de marges */
     width: 80%; /* Voor consistentie met de huidige breedte */
-    margin-top: 30px;/* Gelijk aan de breedte van de `.hero` minus de marges */
-    width: 80%; /* Voor consistentie met de huidige breedte */
-    margin-left: 202px;
-    margin-right: 202px;
+    margin-top: 30px;
+    margin-left: auto;
+    margin-right: auto;
     position: relative; /* Positioneer de hero-sectie */
-
     height: 80vh; /* Hero neemt de volledige hoogte in */
     overflow: hidden; /* Verberg inhoud buiten de grenzen */
     border: 9px solid #E6EEF5; /* Voeg een rand toe rond de hero */
     border-radius: 15px; /* Maak de hoeken van de rand afgerond */
-    /* Ruimte rond de hero-sectie */
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Voeg een subtiele schaduw toe */
-
 }
 
 .hero-img {
     height: 100%;
-    -o-object-fit: cover;
     object-fit: cover;
     transition: opacity .7s ease-in;
     width: 100%;
@@ -109,7 +87,6 @@ ul, ol {
 }
 
 .hero-content {
-
     position: absolute; /* Zet de tekst bovenop de afbeelding */
     z-index: 1; /* Zorg dat deze bovenop elementen met een lagere z-index ligt */
     text-align: center; /* Centreer de tekst horizontaal */
@@ -136,7 +113,6 @@ ul, ol {
     font-size: 1.2rem;
     line-height: 1.6;
     margin-bottom: 20px;
-
 }
 
 .hero-link-button {
@@ -149,42 +125,33 @@ ul, ol {
     border-radius: 25px 0;
     transition: background-color 0.3s;
     transition: transform 0.6s;
-
 }
 
 .hero-link-button:hover {
     background-color: #e64a19;
     transform: scale(1.2);
-
 }
 
 .content-container {
     display: flex;
-    justify-content: center
-;
+    justify-content: center;
     max-width: calc(100% - 40px); /* Gelijk aan de breedte van de `.hero` minus de marges */
     width: 80%; /* Voor consistentie met de huidige breedte */
-    margin: 0 auto;max-width: calc(100% - 40px); /* Gelijk aan de breedte van de `.hero` minus de marges */
-    width: 80%; /* Voor consistentie met de huidige breedte */
     margin: 0 auto;
-
 }
 
 div.content-container div {
     margin: 65px;
     display: inline-block;
-    width:50%;
-    float:left
-
+    width: 50%;
+    float: left;
 }
 
 .text-container {
     border: 6px solid #ffffff;
     border-radius: 15px;
     background-color: #BAE0F2;
-
 }
-
 
 .text-title {
     font-size: 1.4rem; /* Maak de titel groter */
@@ -193,9 +160,7 @@ div.content-container div {
     text-transform: uppercase; /* Optioneel: Maak de tekst volledig in hoofdletters voor meer impact */
     margin-bottom: 15px; /* Voeg ruimte toe onder de titel */
     text-align: center;
-
 }
-
 
 .text-description {
     font-size: 1.4rem; /* Pas de grootte aan, iets groter dan normale tekst */
@@ -205,31 +170,14 @@ div.content-container div {
     text-align: justify; /* Optioneel: Align de tekst aan beide zijden */
 }
 
-
-
-
-.image-container {
-
-}
-
 .image-container img {
-        width: 100%; /* Zorgt ervoor dat de afbeelding de volledige breedte benut */
-        height: auto; /* Zorgt ervoor dat de verhoudingen correct blijven */
-        border-radius: 90px 0; /* Neemt dezelfde afgeronde hoeken over indien aanwezig */
-        display: block; /* Zorgt ervoor dat er geen extra witruimte ontstaat */
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-}
-
-.content-container.reverse-order {
-    display: flex;
-    justify-content: center;
-    max-width: calc(100% - 40px); /* Gelijk aan de breedte van de `.hero` minus de marges */
-    width: 80%; /* Voor consistentie met de huidige breedte */
-    margin: 0 auto;max-width: calc(100% - 40px); /* Gelijk aan de breedte van de `.hero` minus de marges */
-    width: 80%; /* Voor consistentie met de huidige breedte */
-    margin: 0 auto;
+    width: 100%; /* Zorgt ervoor dat de afbeelding de volledige breedte benut */
+    height: auto; /* Zorgt ervoor dat de verhoudingen correct blijven */
+    border-radius: 90px 0; /* Neemt dezelfde afgeronde hoeken over indien aanwezig */
+    display: block; /* Zorgt ervoor dat er geen extra witruimte ontstaat */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 .footer {
@@ -271,8 +219,6 @@ div.content-container div {
     color: black;
 }
 
-
-
 .footer .footer-center p {
     font-size: 14px; /* Font-size specifiek voor de paragraaf in footer-center */
     margin-bottom: 5px; /* Geen ongewenste witruimte boven of onder */
@@ -292,4 +238,142 @@ div.content-container div {
 
 .footer-right {
     float: right;
+}
+
+/* Media Queries voor Responsiveness */
+@media (max-width: 1440px) {
+    .hero {
+        width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .content-container {
+        flex-direction: column;
+        width: 90%;
+    }
+
+    div.content-container div {
+        width: 100%;
+        margin: 20px 0;
+    }
+
+    .footer {
+        padding: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 1024px) {
+    .header-right {
+        float: none;
+        text-align: center;
+    }
+
+    .hero {
+        width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .content-container {
+        flex-direction: column;
+        width: 90%;
+    }
+
+    div.content-container div {
+        width: 100%;
+        margin: 20px 0;
+    }
+
+    .footer {
+        padding: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 768px) {
+    .header a {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 10px;
+    }
+
+    .header-right {
+        float: none;
+    }
+
+    .hero {
+        width: 100%;
+        height: 60vh;
+    }
+
+    .hero-content {
+        max-width: 90%;
+    }
+
+    .content-container {
+        width: 100%;
+    }
+
+    .footer {
+        padding: 10px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        height: 50vh;
+    }
+
+    .hero-title {
+        font-size: 24px;
+    }
+
+    .hero-description {
+        font-size: 1rem;
+    }
+
+    .hero-link-button {
+        font-size: 0.9rem;
+    }
+
+    .content-container {
+        width: 100%;
+    }
+
+    .footer {
+        padding: 10px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 320px) {
+    .hero {
+        height: 40vh;
+    }
+
+    .hero-title {
+        font-size: 20px;
+    }
+
+    .hero-description {
+        font-size: 0.9rem;
+    }
+
+    .hero-link-button {
+        font-size: 0.8rem;
+    }
+
+    .footer {
+        padding: 5px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }

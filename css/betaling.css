@@ -7,92 +7,90 @@ body {
     background-attachment: fixed;
     margin: 0;
     padding: 0;
-    font-size: 16px; /* Standaard lettergrootte toegevoegd */
+    font-size: 1rem; /* Standaard lettergrootte toegevoegd */
     line-height: 1.5; /* Ruimte tussen tekst voor betere leesbaarheid */
 }
 
 /* Witte container met transparant effect */
 .combined-box {
     background-color: rgba(255, 255, 255, 0.95); /* Iets meer transparantie */
-    padding: 40px;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Subtiele schaduw verbeterd */
-    max-width: 800px; /* Limiteer de maximale breedte */
-    margin: 20px auto; /* Voeg automatische marges toe */
+    padding: 2.5rem;
+    border-radius: 0.625rem;
+    box-shadow: 0 0.25rem 0.625rem rgba(0, 0, 0, 0.3); /* Subtiele schaduw verbeterd */
+    max-width: 50rem; /* Limiteer de maximale breedte */
+    margin: 1.25rem auto; /* Voeg automatische marges toe */
 }
 
 /* Titel met een lijn eronder */
 .form-title {
     font-weight: bold;
-    font-size: 28px; /* Iets grotere tekst voor de titel */
+    font-size: 1.75rem; /* Iets grotere tekst voor de titel */
     color: #333;
     text-align: center; /* Gecentreerde titel */
 }
 
 .form-divider {
     width: 100%; /* Maak lijn iets kleiner dan de container */
-    height: 1px; /* Maak de lijn dikker */
+    height: 0.0625rem; /* Maak de lijn dikker */
     background-color: #000000; /* Zwarte kleur */
-    margin: 10px auto 20px; /* Gecentreerde lijn met ruimte */
+    margin: 0.625rem auto 1.25rem; /* Gecentreerde lijn met ruimte */
 }
 
 select {
-    padding: 5px; /* Voeg extra ruimte binnenin de select-box toe */
+    padding: 0.3125rem; /* Voeg extra ruimte binnenin de select-box toe */
     line-height: 1.5; /* Zorg ervoor dat de tekst niet wordt afgesneden */
 }
 
 /* Kleine tekst zoals "Overzicht Betalen" */
 .small-text {
-    font-size: 14px;
+    font-size: 0.875rem;
     color: #555; /* Iets lichter grijs dan de standaard tekst */
-    margin-bottom: 10px;
+    margin-bottom: 0.625rem;
 }
 
 /* Winkelwagen Items */
 .price-item {
     display: flex;
     justify-content: space-between;
-    font-size: 16px; /* Consistente tekstgrootte */
-    padding: 10px 0;
-    border-bottom: 1px solid #ddd; /* Scheiding tussen items */
+    font-size: 1rem; /* Consistente tekstgrootte */
+    padding: 0.625rem 0;
+    border-bottom: 0.0625rem solid #ddd; /* Scheiding tussen items */
 }
 
 .total {
-    padding-top: 15px;
+    padding-top: 0.9375rem;
     font-weight: bold;
-    font-size: 18px; /* Grotere tekst voor het totaal */
+    font-size: 1.125rem; /* Grotere tekst voor het totaal */
     color: #000000; /* Zwarte kleur voor het totaalbedrag */
-    border-top: 1px solid #ddd; /* Lijn erboven */
-    margin-top: 10px;
+    border-top: 0.0625rem solid #ddd; /* Lijn erboven */
+    margin-top: 0.625rem;
 }
 
 /* Styling van de formulier invulvelden */
 .form-control {
     background-color: #f7f8fa; /* Subtiele grijze achtergrond */
-    border: 1px solid #ddd;    /* Zachtere grijze rand */
+    border: 0.0625rem solid #ddd;    /* Zachtere grijze rand */
     color: #333;               /* Tekstkleur */
-    height: 40px;              /* Consistente hoogte voor de invoervelden */
-    border-radius: 5px;        /* Licht afgeronde hoeken */
-    padding: 10px;             /* Binnenmarge voor betere ruimte */
-    font-size: 16px;           /* Consistente tekstgrootte */
+    height: 2.5rem;              /* Consistente hoogte voor de invoervelden */
+    border-radius: 0.3125rem;        /* Licht afgeronde hoeken */
+    padding: 0.625rem;             /* Binnenmarge voor betere ruimte */
+    font-size: 1rem;           /* Consistente tekstgrootte */
 }
 
 /* Dropdown-stijl (select) */
 .form-control select {
     background-color: #f7f8fa;
-    border-radius: 5px;
-    padding: 5px;
+    border-radius: 0.3125rem;
+    padding: 0.3125rem;
 }
 
 /* Speciale focusstijl (wanneer iemand in een veld aan het typen is) */
 .form-control:focus {
     background-color: #ffffff; /* Witte achtergrond wanneer het veld actief is */
-    border: 1px solid #007bff; /* Blauwe rand om het veld */
+    border: 0.0625rem solid #007bff; /* Blauwe rand om het veld */
     outline: none;             /* Verwijder standaard blauwe outline van browsers */
     box-shadow: none; /* Schaduw toegevoegd bij focus */
 }
-
-
 
 .form-control:valid {
     background-color: #ffffff; /* Wit blijven na een geldige invoer */
@@ -115,7 +113,7 @@ select {
 }
 
 .form-check-label {
-    font-size: 14px;
+    font-size: 0.875rem;
     color: #333;
 }
 
@@ -124,11 +122,11 @@ button.btn-primary {
     background-color: #007bff;
     color: white;
     border: none;
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: bold;
-    padding: 12px;
+    padding: 0.75rem;
     width: 100%;
-    border-radius: 5px;
+    border-radius: 0.3125rem;
     transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
@@ -143,7 +141,7 @@ button.btn-primary:hover {
     display: flex;
     justify-content: space-between; /* Titel links, timer rechts */
     align-items: center; /* Verticaal centreren */
-    gap: 15px; /* Ruimte tussen de titel en de timer */
+    gap: 0.9375rem; /* Ruimte tussen de titel en de timer */
 }
 
 /* Timer box styling */
@@ -166,18 +164,52 @@ button.btn-primary:hover {
 }
 
 /* Responsiviteit voor kleinere schermen */
-@media (max-width: 768px) {
-    .small-text {
-        font-size: 13px; /* Iets kleinere tekst voor mobiel */
-    }
-    .form-control {
-        height: 36px; /* Kleinere hoogte van het invoerveld */
-    }
-    button.btn-primary {
-        font-size: 14px; /* Kleiner lettertype voor knoppen */
+@media (max-width: 1440px) {
+    .combined-box {
+        padding: 2rem;
+        max-width: 45rem;
     }
     .form-title {
-        font-size: 24px; /* Iets kleinere titel op mobiel */
+        font-size: 1.5rem;
+    }
+    .form-divider {
+        width: 90%;
+    }
+    .form-control {
+        height: 2.25rem;
+        padding: 0.5rem;
+        font-size: 0.875rem;
+    }
+    .small-text {
+        font-size: 0.8125rem;
+    }
+    button.btn-primary {
+        font-size: 0.875rem;
+        padding: 0.625rem;
+    }
+    .text-center {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.625rem;
+    }
+    .timer-box {
+        margin-top: 0.625rem;
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .small-text {
+        font-size: 0.8125rem; /* Iets kleinere tekst voor mobiel */
+    }
+    .form-control {
+        height: 2.25rem; /* Kleinere hoogte van het invoerveld */
+    }
+    button.btn-primary {
+        font-size: 0.875rem; /* Kleiner lettertype voor knoppen */
+    }
+    .form-title {
+        font-size: 1.5rem; /* Iets kleinere titel op mobiel */
     }
     .form-divider {
         width: 70%; /* Maak lijn iets breder op kleine schermen */
@@ -185,11 +217,27 @@ button.btn-primary:hover {
     .text-center {
         flex-direction: column; /* Titel en timer onder elkaar */
         align-items: center; /* Centreer beide elementen */
-        gap: 10px; /* Ruimte tussen titel en timer */
+        gap: 0.625rem; /* Ruimte tussen titel en timer */
     }
 
     .timer-box {
-        margin-top: 10px;
+        margin-top: 0.625rem;
         width: 100%; /* Timer neemt volledige breedte */
+    }
+}
+
+/* Responsiviteit voor grotere schermen */
+@media (min-width: 1200px) {
+    .combined-box {
+        max-width: 60rem; /* Grotere maximale breedte op grote schermen */
+    }
+    .form-title {
+        font-size: 2rem; /* Grotere titel op grote schermen */
+    }
+    .form-divider {
+        width: 100%; /* Volledige breedte lijn op grote schermen */
+    }
+    button.btn-primary {
+        font-size: 1.125rem; /* Groter lettertype voor knoppen */
     }
 }

@@ -4,11 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Betalingspagina</title>
-
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
           integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-
     <!-- Custom CSS -->
     <link rel="stylesheet" href="../css/betaling.css">
     <script src="https://kit.fontawesome.com/244845d4fe.js" crossorigin="anonymous"></script>
@@ -55,7 +53,8 @@
 
                         <!-- Rechterkolom: Factuurgegevens -->
                         <div class="col-md-6">
-                            <form>
+                            <!-- Formulier met klantgegevens én reserveringsgegevens -->
+                            <form method="POST" action="../database/verwerk_betaling.php">
                                 <div class="mb-3">
                                     <label for="firstname" class="form-label">Voornaam</label>
                                     <input type="text" id="firstname" name="firstname" class="form-control" placeholder="Voer je voornaam in" required>
@@ -271,16 +270,16 @@
                                 </div>
 
                                 <div class="form-check mb-3">
-                                    <input type="checkbox" id="events" class="form-check-input">
+                                    <input type="checkbox" id="events" name="events" class="form-check-input">
                                     <label for="events" class="form-check-label">
                                         Houd mij op de hoogte van de volgende evenementen
                                     </label>
                                 </div>
 
                                 <div class="form-check mb-3">
-                                    <input type="checkbox" id="terms" class="form-check-input" required>
+                                    <input type="checkbox" id="terms" name="terms" class="form-check-input" required>
                                     <label for="terms" class="form-check-label">
-                                        Ik ga akkoord met de <a href="#">Algemenen Voorwaarden</a>.
+                                        Ik ga akkoord met de <a href="#">Algemene Voorwaarden</a>.
                                     </label>
                                 </div>
 

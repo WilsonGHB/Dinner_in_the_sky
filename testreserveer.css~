@@ -173,15 +173,7 @@ select option {
 }
 
 /* Labels onder cirkels */
-.label {
-    font-size: 0.9rem; /* Kleinere tekstgrootte voor labels */
-    text-align: center; /* Zorg dat tekst gecentreerd staat */
-    color: #4a4a4a; /* Donkergrijze kleur voor labels */
-    font-weight: bold;
-}
-
-/* Lijnen die stappen verbinden */
-.line {
+.label {.line {
     height: 2px; /* Dikte van de verbindingslijn */
     width: 100%; /* De lijn vult automatisch de beschikbare ruimte */
     background-color: #d3d3d3; /* Standaard grijze kleur voor inactieve lijnen */
@@ -189,6 +181,14 @@ select option {
     border-radius: 2.5px; /* Maak de randen van de lijn iets afgerond */
     margin-top: -1.5rem; /* Zorg ervoor dat de lijn netjes gecentreerd blijft */
 }
+    font-size: 0.9rem; /* Kleinere tekstgrootte voor labels */
+    text-align: center; /* Zorg dat tekst gecentreerd staat */
+    color: #4a4a4a; /* Donkergrijze kleur voor labels */
+    font-weight: bold;
+}
+
+/* Lijnen die stappen verbinden */
+
 
 /* Styling voor de h4-koptekst */
 h4.underline {
@@ -466,191 +466,6 @@ h4.underline::after {
     height: 100%;
 }
 
-/* Algemeen voor de dynamische sessieblokken */
-.session-block {
-    margin: 1rem 0;
-    padding: 1rem;
-    background-color: #f9f9f9;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-/* Stijlen voor blokken Lunch en Diner */
-.session-block h3 {
-    font-size: 1.2rem;
-    margin-bottom: 0.5rem;
-    color: #333;
-}
-
-.session-block .timeslot {
-    margin: 0.5rem 0;
-    padding: 8px;
-    background-color: #ffffff;
-    border-radius: 5px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.session-block .timeslot:hover {
-    background-color: #e8f0f7;
-}
-
-#sessions-container {
-    width: 100%; /* Breder maken om te voorkomen dat het "springt" */
-    min-height: 50px; /* Zorg ervoor dat de hoogte voldoende is (optioneel) */
-}
-
-.fc-theme-standard td, .fc-theme-standard th {
-     border: none;
-}
-
-
-/* Midden tekst */
-.nav-text {
-    flex: 1; /* Vul resterende ruimte */
-    text-align: center; /* Centreer tekst in het midden */
-    font-size: 1rem;
-    font-weight: bold;
-    color: #333; /* Donkere tekstkleur */
-}
-
-
-/* Verwijder de achtergrondkleur voor geselecteerde datum */
-.fc .fc-daygrid-day.fc-day-selected {
-    background-color: transparent !important;
-}
-
-/* Verwijder de hover-stijl */
-.fc .fc-daygrid-day:hover {
-    background-color: transparent !important;
-}
-
-/* Verwijder de achtergrondkleur voor de huidige dag */
-.fc .fc-day-today {
-    background-color: transparent !important;
-}
-
-.fc .fc-highlight {
-  background: transparent;
-}
-
-.fc-daygrid-day-number:hover {
-    transition-duration: 0.3s;
-    transition-timing-function: ease-in-out;
-  background-color: #1b6a96; /* donker blauwe kleur */
-  color: #FFFFFF; /* witte kleur voor de cijfers */
-}
-
-
-
-.fc-daygrid-day-number:active {
-    transition: background-color 0s; /* geen overgang bij normale staat */
-  background-color: #1b6a96;
-  color: #ffffff;
-}
-
-.fc-daygrid-day-number {
-  cursor: pointer;
-}
-
-.fc-daygrid-day-number.selected {
-    background-color: #1b6a96; /* een donkere blauwe kleur */
-}
-
-.session-block {
-    background-color: #5c8585; /* achtergrondkleur */
-    border: 1px solid #ccc; /* rand */
-    border-radius: 5px; /* afronding */
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* schaduw */
-}
-
-.session-block .timeslot {
-    margin: 0.5rem 0;
-    padding: 8px;
-    background-color: #ffffff;
-    border-radius: 5px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-
-.block-container {
-    display: grid;
-    gap: 0.75rem;
-    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
-    margin-bottom: 2rem;
-}
-
-.block {
-    border-radius: 24px;
-    background-color: rgb(255, 255, 255);
-    text-align: center;
-    font-size: 1.25rem;
-    padding: 1rem;
-    box-shadow: rgba(36, 141, 193, 0.15) 0px 4px 0px;
-    transition: box-shadow 0.2s, background-color 0.2s, margin-top 0.2s, margin-bottom 0.2s;
-    user-select: none;
-    cursor: pointer;
-}
-
-/*.block-container  {*/
-/*    border-radius: 24px;*/
-/*    background-color: rgb(255, 255, 255);*/
-/*    text-align: center;*/
-/*    font-size: 1.25rem;*/
-/*    padding: 1rem;*/
-/*    box-shadow: rgba(36, 141, 193, 0.15) 0px 4px 0px;*/
-/*    transition: box-shadow 0.2s, background-color 0.2s, margin-top 0.2s, margin-bottom 0.2s;*/
-/*    user-select: none;*/
-/*    cursor: pointer;*/
-/*}*/
-
-
-.block-title {
-    font-size: 1rem;
-    color: rgb(35, 31, 32);
-    margin-bottom: 0.25rem;
-    font-weight: 600;
-}
-
-
-.block-subtitle {
-    font-size: 1rem;
-    color: rgb(36, 141, 193);
-    margin-bottom: 0rem;
-    font-weight: 400;
-}
-
-.block.active .block-subtitle {
-    color: #fff; /* Witte kleur voor actieve ondertitel */
-}
-
-.block.active .block-title {
-    color: #ffffff; /* Blauwe kleur voor actieve titel */
-}
-
-.fc-theme-standard .fc-scrollgrid {
-    border: none;
-}
-
-.block {
-    border-radius: 24px;
-    background-color: rgb(255, 255, 255);
-    text-align: center;
-    font-size: 1.25rem;
-    padding: 1rem;
-    box-shadow: rgba(36, 141, 193, 0.15) 0px 4px 0px;
-    transition: box-shadow 0.2s, background-color 0.2s, margin-top 0.2s, margin-bottom 0.2s;
-    user-select: none;
-    cursor: pointer;
-}
-
-.block.active {
-    background-color: #248DC1; /* Lichte achtergrondkleur als voorbeeld */
-}
-
-.block:hover {
-    transform: scale(1.05); /* Vergroot het blok een beetje */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Voeg een schaduw toe voor een zwevend effect */
-}
 
 .button-container {
     display: flex;

@@ -50,10 +50,26 @@
             <div id="sessions-container"></div>
             <h4 class="underline" data-text="kies-sessie" style="display: none;">Kies een sessie</h4>
             <div class="block-container">
-                <div id="lunch-block" class="block" style="display: none;"><div class="block-title">Lunch</div><div class="block-subtitle">Welkom 11:30</div><div class="block-subtitle">Take-off 12:30</div></div>
-                <div id="dinner1-block" class="block" style="display: none;"><div class="block-title">Dinner 1</div><div class="block-subtitle">Welkom 18:00</div><div class="block-subtitle">Take-off 19:00</div></div>
-                <div id="dinner2-block" class="block" style="display: none;"><div class="block-title">Dinner 2</div><div class="block-subtitle">Welkom 19:30</div><div class="block-subtitle">Take-off 20:30</div></div>
-                <div id="cocktail-tapas-block" class="block" style="display: none;"><div class="block-title">Cocktail & Tapas</div><div class="block-subtitle">Welkom 20:00</div><div class="block-subtitle">Take-off 21:00</div></div>
+                <div id="lunch-block" class="block" data-prijs="150" style="display: none;">
+                    <div class="block-title">Lunch</div>
+                    <div class="block-subtitle">Welkom 11:30</div>
+                    <div class="block-subtitle">Take-off 12:30</div>
+                </div>
+                <div id="dinner1-block" class="block" data-prijs="180" style="display: none;">
+                    <div class="block-title">Dinner 1</div>
+                    <div class="block-subtitle">Welkom 18:00</div>
+                    <div class="block-subtitle">Take-off 19:00</div>
+                </div>
+                <div id="dinner2-block" class="block" data-prijs="180" style="display: none;">
+                    <div class="block-title">Dinner 2</div>
+                    <div class="block-subtitle">Welkom 19:30</div>
+                    <div class="block-subtitle">Take-off 20:30</div>
+                </div>
+                <div id="cocktail-tapas-block" class="block" data-prijs="130" style="display: none;">
+                    <div class="block-title">Cocktail & Tapas</div>
+                    <div class="block-subtitle">Welkom 20:00</div>
+                    <div class="block-subtitle">Take-off 21:00</div>
+                </div>
             </div>
 
             <h4 class="underline" id="chooseGuestsText" style="display: none;">Kies aantal Gasten</h4>
@@ -63,9 +79,18 @@
                 <button id="increaseBtn" class="button-increase" onclick="changeGuestCount(1)">+</button>
             </div>
             <button id="gaVerderButton" class="custom-button" style="display: none;">Ga verder</button>
-
+        </div>
     </div>
+
+    <!-- Verborgen formulier voor het verzenden van reserveringsgegevens -->
+    <form id="reservation-form" action="testverwerk_reservering.php" method="POST">
+        <input type="hidden" id="reservationDate" name="reservationDate">
+        <input type="hidden" id="session" name="session">
+        <input type="hidden" id="guestCount" name="guestCount">
+        <input type="hidden" id="totaalPrijs" name="totaalPrijs"> <!-- Dit veld moet de totaalprijs bevatten -->
+    </form>
 </div>
+
 <script src="testreserveer.js"></script>
 </body>
 </html>

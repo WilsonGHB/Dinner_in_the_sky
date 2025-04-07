@@ -11,11 +11,11 @@
 
 
 <div class="header">
-    <a href="#default" class="logo">Dinner in the sky</a>
+    <a href="" class="logo">Dinner in the sky</a>
     <div class="header-right">
-        <a href="#contact">Contact</a>
-        <a href="#about">About</a>
-        <a class="active" href="#reserveren">reserveren <i class="fa-solid fa-arrow-right"></i></a>
+<!--        <a href="#contact">Contact</a>-->
+<!--        <a href="#about">About</a>-->
+        <a class="active" href="Views/reserveren.php">reserveren <i class="fa-solid fa-arrow-right"></i></a>
     </div>
 </div>
 
@@ -71,10 +71,10 @@
 <div class="footer">
     <a href="#default" class="logo">Dinner in the sky</a>
     <div class="footer-center">
-        <h3 class="footer-title">Over ons</h3>
-        <p><i class="fa-brands fa-instagram"></i></p>
-        <p><i class="fa-brands fa-facebook"></i></p>
-        <p>Unieke ervaring op grote hoogte</p>
+<!--        <h3 class="footer-title">Over ons</h3>-->
+<!--        <p><i class="fa-brands fa-instagram"></i></p>-->
+<!--        <p><i class="fa-brands fa-facebook"></i></p>-->
+<!--        <p>Unieke ervaring op grote hoogte</p>-->
     </div>
     <div class="footer-right">
         <div class="footer-section">

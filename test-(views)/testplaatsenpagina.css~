@@ -168,15 +168,11 @@ body, html {
 h4.underline {
     font-size: 1.25rem; /* Aangepaste tekstgrootte */
     font-weight: bold; /* Zorgt voor duidelijke, opvallende tekst */
-
     text-align: left; /* Centreert de tekst */
     position: relative; /* Noodzakelijk voor pseudo-elementen als ::after */
     margin-top: 1.5rem; /* Ruimte boven de h4 */
     margin-bottom: 3rem; /* Ruimte onder de h4, zoals gevraagd */
 }
-
-
-
 
 h4.underline::after {
     content: ""; /* Geen tekst, alleen een visueel element */
@@ -192,3 +188,187 @@ h4.underline::after {
 .step.active + .line {
     background-color: #13406D; /* Blauwe kleur voor actieve verbindingslijn */
 }
+
+/* ≤1440px */
+@media (max-width: 1440px) {
+    .left-container {
+        max-width: 500px;
+    }
+
+    .right-container {
+        width: calc(100% - 500px);
+    }
+
+    .content-wrapper {
+        max-width: 850px;
+    }
+
+    #calendar {
+        max-width: 400px;
+        height: 450px;
+    }
+}
+
+/* ≤1024px */
+@media (max-width: 1024px) {
+    .left-container {
+        max-width: 400px;
+    }
+
+    .right-container {
+        width: calc(100% - 400px);
+    }
+
+    .content-wrapper {
+        max-width: 750px;
+    }
+
+    #calendar {
+        max-width: 350px;
+        height: 400px;
+    }
+}
+
+/* ≤960px */
+@media (max-width: 960px) {
+    .main-container {
+        flex-direction: column;
+    }
+
+    .left-container {
+        display: none;
+    }
+
+    .right-container {
+        width: 100%;
+    }
+
+    .content-wrapper {
+        max-width: 90%;
+    }
+
+    #calendar {
+        width: 100%;
+        height: auto;
+    }
+}
+
+/* ≤768px */
+@media (max-width: 768px) {
+    .progress-container {
+        grid-template-columns: auto 1fr auto 1fr auto 1fr auto;
+    }
+
+    .circle {
+        width: 30px;
+        height: 30px;
+        font-size: 1rem;
+    }
+}
+
+/* Tafeloverzicht Sectie */
+.tf-main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #d9edf8;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+/* Heading Styles */
+.tf-main-container h2 {
+    text-align: center;
+    color: #333;
+}
+
+/* Info Section Styles */
+.tf-main-container div {
+    margin-bottom: 0;
+}
+
+.tf-main-container p {
+    font-size: 18px;
+    color: #555;
+}
+
+/* Seating Chart Styles */
+#tf-seating-chart {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.tf-table {
+    width: 150px;
+    height: 150px;
+    background: linear-gradient(135deg, #d9edf8, #b0d4e8, #80b8d8);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.tf-table-number {
+    position: absolute;
+    bottom: 9px;
+    left: 15px;
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 1px 11px;
+    border-radius: 5px;
+    font-size: 12px;
+    margin-left: 31px;
+}
+
+.tf-seat-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);  /* Arrange seats in 2x2 grid */
+    gap: 5px;
+}
+
+.tf-seat {
+    background-color: #fff;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 50%;  /* Make seats round */
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+}
+
+.tf-seat.reserved {
+    background-color: red;
+    color: #fff;
+}
+
+/* Guest Assignments Styles */
+.tf-guest-grid {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    margin-bottom: 1rem;
+    padding-top: 15px;
+}
+
+.tf-guest-assignment {
+    border-radius: 24px;
+    background-color: rgb(255, 255, 255);
+    text-align: center;
+    font-size: 1.25rem;
+    padding: 1rem;
+    box-shadow: rgba(36, 141, 193, 0.15) 0px 4px 0px;
+    transition: box-shadow 0.2s, background-color 0.2s, margin-top 0.2s, margin-bottom 0.2s;
+    user-select: none;
+}
+
+/* Guest Count Button Styles */
+.tf-button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+

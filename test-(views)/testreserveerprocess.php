@@ -1,56 +1,51 @@
 <?php
-// Haal het aantal bezoekers van het formulier op
-$aantal_personen = isset($_POST['aantal_personen']) ? (int)$_POST['aantal_personen'] : 0;
+// Inclusief databaseverbinding
+require 'db_connect.php';
 
-// Configuratie: 8 tafels en 4 stoelen per tafel
-$aantal_tafels = 8;
-$zitplaatsen_per_tafel = 4;
+echo '<pre>';
+var_dump($_POST);
+echo '</pre>';
 
-// Maak een array met alle tafels en stoelen 'vrij' (free)
-$tafels = [];
-for ($i = 1; $i <= $aantal_tafels; $i++) {
-    $tafels[$i] = array_fill(0, $zitplaatsen_per_tafel, 'free');
-}
+// Controleer of het formulier verzonden is via POST
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    // Ontvang de gegevens van het formulier
+    $reservationDate = $_POST['reservationDate'] ?? null;
+    $session = $_POST['session'] ?? null;
+    $guestCount = $_POST['guestCount'] ?? null;
 
-// Verdeel bezoekers over de stoelen
-$remaining_personen = $aantal_personen;
-foreach ($tafels as &$stoelen) {
-    foreach ($stoelen as &$stoel) {
-        if ($remaining_personen > 0) {
-            $stoel = 'occupied'; // Markeer stoel als bezet
-            $remaining_personen--;
+    // Controleer of alle velden ingevuld zijn
+    if (!empty($reservationDate) && !empty($session) && !empty($guestCount)) {
+
+        // Bereid de SQL-query voor om de reservering op te slaan
+        $sql = "INSERT INTO reserveringen (datum, sessie, aantal_gasten) VALUES (?, ?, ?)";
+        $stmt = $conn->prepare($sql);
+
+        if ($stmt === false) {
+            die("❌ Fout bij het voorbereiden van de query: " . $conn->error);
         }
-    }
-}
-unset($stoelen); // Verwijder referentie
-unset($stoel);
-?>
 
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zitplaatsen Overzicht</title>
-    <link rel="stylesheet" href="../testreserveer.css"> <!-- Verbind met CSS -->
-</head>
-<body>
-<header>
-    <h1>Zitplaatsen Overzicht</h1>
-    <p><strong>Hieronder zie je de tafels. Stoelen kleuren rood als ze bezet zijn.</strong></p>
-</header>
-<main class="tafels-container">
-    <?php foreach ($tafels as $tafel_nummer => $stoelen): ?>
-        <div class="round-table">
-            <h2>Tafel <?php echo $tafel_nummer; ?></h2>
-            <?php foreach ($stoelen as $stoel_status): ?>
-                <div class="chair <?php echo $stoel_status; ?>"></div>
-            <?php endforeach; ?>
-        </div>
-    <?php endforeach; ?>
-</main>
-<footer>
-    <p>&copy; 2023 Dinner in the Sky</p>
-</footer>
-</body>
-</html>
+        // Bind de parameters aan de query
+        $stmt->bind_param("ssi", $reservationDate, $session, $guestCount);
+
+        // Voer de query uit
+        if ($stmt->execute()) {
+            echo "✅ Reservering succesvol opgeslagen!";
+            // Optioneel: doorsturen naar volgende pagina
+            header("Location: tafeloverzicht.php");
+            exit;
+        } else {
+            echo "❌ Fout bij opslaan: " . $stmt->error;
+        }
+
+        // Sluit de prepared statement
+        $stmt->close();
+    } else {
+        echo "⚠️ Vul alle velden in!";
+    }
+} else {
+    echo "❌ Ongeldige aanvraag!";
+}
+
+// Sluit de databaseverbinding
+$conn->close();
+

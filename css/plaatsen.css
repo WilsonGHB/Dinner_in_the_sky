@@ -1,0 +1,391 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    font-family: Arial, sans-serif, Helvetica, sans-serif; /* Gebruik nette fallback-lettertypen */
+}
+
+/* De hoofdcontainer */
+.main-container {
+    display: flex; /* Flex layout voor linker en rechter container */
+    height: 100vh; /* Hoogte vult de volledige viewport */
+    width: 100%; /* Volledige breedte van de pagina */
+}
+
+/* Linker container */
+.left-container {
+    width: 100%; /* Vul beschikbare ruimte */
+    max-width: 600px; /* Maximaal 600px breed */
+    height: 100vh; /* Vul volledige hoogte */
+    position: fixed; /* Altijd gefixeerd aan de linkerzijde */
+    top: 0;
+    left: 0; /* Start aan de linker kant */
+    color: white; /* Witte tekst */
+    flex: 1 1 600px;
+
+    /* Achtergrond met gradient effect (pas URL aan indien nodig) */
+    background: radial-gradient(circle, rgba(20, 79, 107, 0) 60%, rgba(20, 79, 107, 0.5) 100%) 0% 0% / cover,
+    url('https://images.unsplash.com/photo-1551218808-94e220e084d2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNjUyOXwwfDF8c2VhcmNofDF8fGVhdGluZ3xlbnwwfHx8fDE2OTI3NzUyMzY&ixlib=rb-1.2.1&q=80&w=1080`') center center no-repeat transparent;
+    background-size: cover;
+}
+
+/* Rechter container */
+.right-container {
+    width: 1320px; /* Vaste breedte van 1320px */
+    height: 100vh; /* Vult volledige hoogte van het venster */
+    margin-left: auto; /* Zorgt ervoor dat de rechter container aan de rechterzijde blijft */
+    display: flex; /* Gebruik flexbox om de inhoud netjes te centreren */
+    flex-direction: column;
+    align-items: center; /* Centreer horizontaal alle elementen binnen de container */
+    justify-content: flex-start; /* Positioneer de inhoud aan de bovenkant */
+    box-sizing: border-box; /* Padding en borders binnen de breedteberekening */
+    background-color: #D8EDF8;
+}
+
+/* Content-wrapper binnen de rechter container */
+.content-wrapper {
+    width: 100%; /* Vul de volledige breedte van de container */
+    max-width: 950px; /* Maximale breedte van de content */
+    margin: 0 auto; /* Centreer de content horizontaal */
+    padding: 0px 3rem; /* Binnenruimte aan de linker- en rechterzijde */
+    box-sizing: border-box;
+    background-color: #D8EDF8;
+}
+
+/* Algemene styling voor h1 met class .site-header */
+.site-header {
+    font-size: 1.5rem; /* Lettergrootte van 1.5rem */
+    color: rgb(255, 255, 255); /* Witte kleur voor de tekst */
+    text-align: center; /* Tekst gecentreerd */
+    background-color: rgb(20, 79, 107); /* Donkerblauwe achtergrondkleur */
+    border-bottom-left-radius: 24px; /* Border radii aan de linkerkant */
+    border-bottom-right-radius: 24px; /* Border radii aan de rechterkant */
+    box-shadow: rgba(36, 141, 193, 0.15) 0px 4px 0px; /* Schaduw effect onder de header */
+    font-weight: 400; /* Normaal gewicht van de tekst */
+    padding: 4.25rem 1.25rem 1.25rem; /* Ruimere padding voor kleinere schermen */
+    margin-bottom: 2rem; /* Margin om ruimte te maken voor progress bar */
+}
+
+.tf-button-container .custom-btn {
+    display: inline-block;
+    background-color: #248dc2;
+    color: white;
+    text-decoration: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    text-align: center;
+    transition: background-color 0.3s ease;
+    width: 20%;
+    margin-top: 24px;
+    margin-bottom: 48px;
+    border-radius: 48px;
+    box-shadow: rgba(36, 141, 193, 0.15) 0px 4px 0px;
+}
+
+/* Media query voor grotere schermen */
+@media (min-width: 60em) {
+    .site-header {
+        padding: 1.25rem; /* Compactere padding voor grotere schermen */
+        margin-top: 0rem; /* Geen extra bovenmarge */
+        font-size: 1.75rem; /* Grotere tekst om beter zichtbaar te zijn op grotere schermen */
+    }
+}
+
+/* Voortgangsbalk */
+.progress-container {
+    width: 100%;
+    display: grid; /* Gebruik een grid-structuur voor de layout */
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+    grid-template-columns: auto 1fr auto 1fr auto 1fr auto; /* Kolommen: cirkel, lijn, cirkel, lijn, ... */
+    user-select: none; /* Voorkom dat tekst selecteerbaar is */
+    align-items: center; /* Zorg dat alles verticaal gecentreerd is */
+}
+
+/* Stappen container */
+.step {
+    display: flex; /* Flexbox voor verticale en horizontale uitlijning */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative; /* Laat marges en streepjes goed uitlijnen */
+    text-align: center; /* Tekst en inhoud in het midden uitlijnen */
+    padding: 1rem 0.75rem; /* Ruimte rondom de stappen */
+    cursor: pointer; /* Handcursor als je over de stap gaat */
+}
+
+/* Actieve stap */
+.step.active {
+    text-align: center; /* Tekst blijft gecentreerd */
+    padding: 1rem 0.75rem; /* Zorg ervoor dat padding consistent blijft */
+    cursor: pointer; /* Laat de cursor consistent als een hand zien */
+}
+
+/* Cirkel-container */
+.circle-container {
+    display: flex; /* Zorg voor flexibiliteit, indien je extra elementen rondom de cirkel toevoegt */
+    align-items: center;
+    justify-content: center;
+}
+
+/* Cirkels */
+.circle {
+    width: 40px;
+    height: 40px;
+    background-color: #d3d3d3; /* Grijze kleur voor standaard stappen */
+    border-radius: 50%; /* Maak de cirkel volledig rond */
+    display: flex;
+    align-items: center; /* Centreer inhoud verticaal */
+    justify-content: center; /* Centreer inhoud horizontaal */
+    color: white; /* Witte tekst in de cirkels */
+    font-weight: bold;
+    font-size: 1.2rem;
+    transition: 0.3s ease; /* Voor animaties bij statuswijzigingen */
+}
+
+/* Actieve cirkel */
+.step.active .circle {
+    background-color: rgb(36, 141, 193); /* Blauwe kleur voor actieve stappen */
+    color: white; /* Witte tekst wordt behouden */
+}
+
+/* Label-container */
+.label-container {
+    margin-top: 0.5rem; /* Ruimte tussen de cirkel en de label */
+    display: flex; /* Flexbox om toekomstige extensies mogelijk te maken */
+    align-items: center;
+    justify-content: center;
+}
+
+/* Labels onder cirkels */
+.label {
+    font-size: 0.9rem; /* Kleinere tekstgrootte voor labels */
+    text-align: center; /* Zorg dat tekst gecentreerd staat */
+    color: #4a4a4a; /* Donkergrijze kleur voor labels */
+    font-weight: bold;
+}
+
+/* Lijnen die stappen verbinden */
+.line {
+    height: 5px; /* Dikte van de verbindingslijn */
+    width: 100%; /* De lijn vult automatisch de beschikbare ruimte */
+    background-color: #d3d3d3; /* Standaard grijze kleur voor inactieve lijnen */
+    transition: background-color 0.3s ease; /* Zachte overgang bij statuswijziging */
+    border-radius: 2.5px; /* Maak de randen van de lijn iets afgerond */
+    margin-top: -1.5rem; /* Zorg ervoor dat de lijn netjes gecentreerd blijft */
+}
+
+.line.active {
+    background: #13406D; /* Donkerblauw */
+}
+
+
+/* Styling voor de h4-koptekst */
+h4.underline {
+    font-size: 1.25rem; /* Aangepaste tekstgrootte */
+    font-weight: bold; /* Zorgt voor duidelijke, opvallende tekst */
+
+    text-align: left; /* Centreert de tekst */
+    position: relative; /* Noodzakelijk voor pseudo-elementen als ::after */
+    margin-top: 1.5rem; /* Ruimte boven de h4 */
+    margin-bottom: 3rem; /* Ruimte onder de h4, zoals gevraagd */
+}
+
+
+
+
+h4.underline::after {
+    content: ""; /* Geen tekst, alleen een visueel element */
+    position: absolute; /* Positioneer de decoratie relatief aan de `h4` */
+    bottom: -1.25rem; /* Plaats de lijn net onder de tekst */
+    left: 0; /* Begin aan de linkerkant van de parent */
+    width: 50%; /* Zorg ervoor dat de lijn 50% van de breedte is */
+    max-width: 10rem; /* Stel een maximale breedte in voor kleinere schermen */
+    border-bottom: 0.25rem dotted rgb(19, 64, 109); /* Stippellijn met een dikte en kleur */
+}
+
+/* Actieve lijn (wanneer een stap actief is) */
+.step.active + .line {
+    background-color: #13406D; /* Blauwe kleur voor actieve verbindingslijn */
+}
+
+.table-overview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center; /* Zorgt ervoor dat de tafels gecentreerd zijn */
+}
+
+.table-card {
+    border: 1px solid #ddd;
+    padding: 20px;
+    text-align: center;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Voeg een schaduw toe voor een mooi effect */
+    border-radius: 10px; /* Ronde hoeken voor een zachter uiterlijk */
+    transition: transform 0.3s ease; /* Voeg een overgang toe voor schaalvergroting */
+}
+
+.table-card:hover {
+    transform: scale(1.05); /* Vergroot de kaart iets bij hover */
+}
+
+.table-circle {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f0f0f0;
+    overflow: hidden;
+    transition: background-color 0.3s ease; /* Voeg een overgang toe voor de achtergrondkleur */
+}
+
+.table-info {
+    text-align: center;
+    z-index: 2;
+}
+
+.table-info h5 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.table-info p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.seats {
+    position: absolute;
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    grid-template-rows: repeat(2, auto);
+    gap: 10px;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-items: center;
+    top: 0;
+}
+
+.seat-circle {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #ddd;
+    transition: background-color 0.3s ease; /* Voeg een overgang toe voor de achtergrondkleur */
+}
+
+.seat-circle.available {
+    background-color: #4caf50; /* Groene kleur voor beschikbare stoel */
+}
+
+.seat-circle.occupied {
+    background-color: #f44336; /* Rode kleur voor bezette stoel */
+}
+
+.table-circle.available {
+    background-color: #e8f5e9; /* Lichtgroen voor beschikbare tafel */
+}
+
+.table-circle.occupied {
+    background-color: #ffebee; /* Lichtrood voor bezette tafel */
+}
+
+.table-circle:hover {
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+
+.table-card.available:hover .table-circle {
+    background-color: #c8e6c9; /* Donkergroen bij hover voor beschikbare tafel */
+}
+
+.table-card.occupied:hover .table-circle {
+    background-color: #ffcdd2; /* Donkerrood bij hover voor bezette tafel */
+}
+
+
+
+
+/* ≤1440px */
+@media (max-width: 1440px) {
+    .left-container {
+        max-width: 500px;
+    }
+
+    .right-container {
+        width: calc(100% - 500px);
+    }
+
+    .content-wrapper {
+        max-width: 850px;
+    }
+
+    #calendar {
+        max-width: 400px;
+        height: 450px;
+    }
+}
+
+/* ≤1024px */
+@media (max-width: 1024px) {
+    .left-container {
+        max-width: 400px;
+    }
+
+    .right-container {
+        width: calc(100% - 400px);
+    }
+
+    .content-wrapper {
+        max-width: 750px;
+    }
+
+    #calendar {
+        max-width: 350px;
+        height: 400px;
+    }
+}
+
+/* ≤960px */
+@media (max-width: 960px) {
+    .main-container {
+        flex-direction: column;
+    }
+
+    .left-container {
+        display: none;
+    }
+
+    .right-container {
+        width: 100%;
+    }
+
+    .content-wrapper {
+        max-width: 90%;
+    }
+
+    #calendar {
+        width: 100%;
+        height: auto;
+    }
+}
+
+/* ≤768px */
+@media (max-width: 768px) {
+    .progress-container {
+        grid-template-columns: auto 1fr auto 1fr auto 1fr auto;
+    }
+
+    .circle {
+        width: 30px;
+        height: 30px;
+        font-size: 1rem;
+    }
+}

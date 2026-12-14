@@ -1,305 +1,359 @@
+<?php
+$booking = require __DIR__ . '/../config/booking.php';
+$site = require __DIR__ . '/../config/site.php';
+$reservationId = 0;
+$reservation = null;
+$reservationExtras = [];
+$pageError = '';
+$pageNotice = '';
+$responseStatus = 200;
+$reservationToken = $_SERVER['REQUEST_METHOD'] === 'POST'
+    ? ($_POST['token'] ?? '')
+    : filter_input(INPUT_GET, 'token', FILTER_UNSAFE_RAW);
+$reservationToken = is_string($reservationToken) && preg_match('/\A[a-f0-9]{64}\z/i', $reservationToken)
+    ? strtolower($reservationToken)
+    : '';
+
+if (!in_array($_SERVER['REQUEST_METHOD'], ['GET', 'POST'], true)) {
+    $pageError = 'Deze aanvraag kan niet worden verwerkt.';
+    $responseStatus = 405;
+} elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $reservationId = filter_var($_POST['reservationId'] ?? null, FILTER_VALIDATE_INT);
+    $rawExtras = $_POST['extras'] ?? [];
+    $validatedExtras = [];
+
+    if (!is_int($reservationId) || $reservationId < 1) {
+        $pageError = 'De reserveringsgegevens ontbreken. Ga terug en kies opnieuw een datum en sessie.';
+        $responseStatus = 422;
+    } elseif ($reservationToken === '') {
+        $pageError = 'De reserveringsgegevens ontbreken. Ga terug en probeer opnieuw.';
+        $responseStatus = 422;
+    } elseif (!is_array($rawExtras)) {
+        $pageError = 'De gekozen extra’s konden niet worden gecontroleerd. Probeer het opnieuw.';
+        $responseStatus = 422;
+    } else {
+        foreach ($rawExtras as $productCode => $rawQuantity) {
+            if (!isset($booking['extras'][$productCode]) || !is_scalar($rawQuantity)) {
+                $pageError = 'Een van de gekozen extra’s is ongeldig. Controleer je keuze en probeer het opnieuw.';
+                $responseStatus = 422;
+                break;
+            }
+            $quantity = filter_var($rawQuantity, FILTER_VALIDATE_INT);
+            if ($quantity === false || $quantity < 0 || $quantity > $booking['extras'][$productCode]['max_quantity']) {
+                $pageError = 'Het aantal van een gekozen extra is ongeldig. Controleer je keuze en probeer het opnieuw.';
+                $responseStatus = 422;
+                break;
+            }
+            $validatedExtras[$productCode] = $quantity;
+        }
+    }
+
+    foreach ($booking['extras'] as $productCode => $_extra) {
+        $validatedExtras[$productCode] = $validatedExtras[$productCode] ?? 0;
+    }
+
+    if ($pageError === '') {
+        $conn = null;
+        $transactionStarted = false;
+        try {
+            require __DIR__ . '/../database/db_connect.php';
+            $conn->begin_transaction();
+            $transactionStarted = true;
+
+            $reservationStatement = $conn->prepare(
+                "SELECT id, datum, sessie, aantal_gasten, tafel_id, status,
+                        (status = 'pending' AND verloopt_op > NOW()) AS actief
+                 FROM reserveringen
+                 WHERE id = ? AND token_hash = ?
+                 FOR UPDATE"
+            );
+            $reservationTokenHash = hash('sha256', $reservationToken);
+            $reservationStatement->bind_param('is', $reservationId, $reservationTokenHash);
+            $reservationStatement->execute();
+            $reservationRow = $reservationStatement->get_result()->fetch_assoc();
+            $reservationStatement->close();
+
+            if (!$reservationRow || !(bool) $reservationRow['actief']) {
+                $conn->rollback();
+                $transactionStarted = false;
+                $pageError = 'De tijdelijke reservering is verlopen of niet beschikbaar. Kies opnieuw een datum en sessie.';
+                $responseStatus = 410;
+            } elseif (!isset($booking['sessions'][$reservationRow['sessie']])) {
+                $conn->rollback();
+                $transactionStarted = false;
+                $pageError = 'De gekozen sessie kan niet worden gecontroleerd. Neem contact op met de eigenaar.';
+                $responseStatus = 422;
+            } else {
+                $ticketSubtotalCents = (int) round(
+                    (float) $booking['sessions'][$reservationRow['sessie']]['price'] * 100
+                ) * (int) $reservationRow['aantal_gasten'];
+                $extrasSubtotalCents = 0;
+                $serviceCostCents = 0;
+
+                $deleteStatement = $conn->prepare('DELETE FROM reservering_extra WHERE reservering_id = ?');
+                $deleteStatement->bind_param('i', $reservationId);
+                $deleteStatement->execute();
+                $deleteStatement->close();
+
+                $insertStatement = $conn->prepare(
+                    'INSERT INTO reservering_extra
+                        (reservering_id, product_code, aantal, stukprijs, servicekosten_per_stuk)
+                     VALUES (?, ?, ?, ?, ?)'
+                );
+                foreach ($validatedExtras as $productCode => $quantity) {
+                    if ($quantity === 0) {
+                        continue;
+                    }
+                    $extra = $booking['extras'][$productCode];
+                    $price = (float) $extra['price'];
+                    $serviceFee = (float) $extra['service_fee'];
+                    $extrasSubtotalCents += (int) round($price * 100) * $quantity;
+                    $serviceCostCents += (int) round($serviceFee * 100) * $quantity;
+                    $insertStatement->bind_param(
+                        'isidd',
+                        $reservationId,
+                        $productCode,
+                        $quantity,
+                        $price,
+                        $serviceFee
+                    );
+                    $insertStatement->execute();
+                }
+                $insertStatement->close();
+
+                $totalCents = $ticketSubtotalCents + $extrasSubtotalCents + $serviceCostCents;
+                $totalPrice = number_format($totalCents / 100, 2, '.', '');
+                $updateStatement = $conn->prepare('UPDATE reserveringen SET totaal_prijs = ? WHERE id = ?');
+                $updateStatement->bind_param('si', $totalPrice, $reservationId);
+                $updateStatement->execute();
+                $updateStatement->close();
+                $conn->commit();
+                $transactionStarted = false;
+
+                header(
+                    'Location: ../Views/betaalpagina.php?reservationId=' . $reservationId . '&token=' . rawurlencode($reservationToken),
+                    true,
+                    303
+                );
+                exit;
+            }
+        } catch (mysqli_sql_exception $exception) {
+            if ($transactionStarted && $conn instanceof mysqli) {
+                $conn->rollback();
+            }
+            error_log('Prijsopgave opslaan mislukt: ' . $exception->getMessage());
+            $pageError = 'De prijsopgave kan nu niet worden opgeslagen. Probeer het later opnieuw.';
+            $responseStatus = 503;
+        } finally {
+            if ($conn instanceof mysqli) {
+                $conn->close();
+            }
+        }
+    }
+} else {
+    $reservationId = filter_input(INPUT_GET, 'reservationId', FILTER_VALIDATE_INT);
+    $reservationId = is_int($reservationId) && $reservationId > 0 ? $reservationId : 0;
+    if ($reservationId < 1) {
+        $pageError = 'De reserveringsgegevens ontbreken. Ga terug naar de datumkeuze en stel de demo opnieuw samen.';
+        $responseStatus = 400;
+    } elseif ($reservationToken === '') {
+        $pageError = 'De reserveringsgegevens ontbreken. Ga terug naar het overzicht en probeer opnieuw.';
+        $responseStatus = 400;
+    }
+}
+
+if ($reservationId > 0 && $pageError === '') {
+    $conn = null;
+    try {
+        require __DIR__ . '/../database/db_connect.php';
+        $reservationStatement = $conn->prepare(
+            "SELECT r.id, DATE_FORMAT(r.datum, '%Y-%m-%d') AS datum, r.sessie,
+                    r.aantal_gasten, r.tafel_id, t.nummer AS tafel_nummer,
+                    r.status, r.verloopt_op,
+                    TIMESTAMPDIFF(SECOND, NOW(), r.verloopt_op) AS seconden_resterend
+             FROM reserveringen r
+             LEFT JOIN tafels t ON t.id = r.tafel_id
+             WHERE r.id = ? AND r.token_hash = ?"
+        );
+        $reservationTokenHash = hash('sha256', $reservationToken);
+        $reservationStatement->bind_param('is', $reservationId, $reservationTokenHash);
+        $reservationStatement->execute();
+        $row = $reservationStatement->get_result()->fetch_assoc();
+        $reservationStatement->close();
+
+        if (!$row || $row['status'] !== 'pending' || (int) $row['seconden_resterend'] <= 0) {
+            $pageError = 'De tijdelijke reservering is verlopen of niet beschikbaar. Er is geen betaling uitgevoerd.';
+            $responseStatus = 410;
+        } elseif (!isset($booking['sessions'][$row['sessie']])) {
+            $pageError = 'De gekozen sessie kan niet worden gecontroleerd. Neem contact op met de eigenaar.';
+            $responseStatus = 422;
+        } else {
+            $reservation = [
+                'id' => (int) $row['id'],
+                'date' => $row['datum'],
+                'session' => $row['sessie'],
+                'guestCount' => (int) $row['aantal_gasten'],
+                'tableNumber' => (int) $row['tafel_nummer'],
+                'expiresAt' => $row['verloopt_op'],
+                'secondsRemaining' => (int) $row['seconden_resterend'],
+                'unitPrice' => (float) $booking['sessions'][$row['sessie']]['price'],
+            ];
+
+            $extraStatement = $conn->prepare(
+                'SELECT product_code, aantal FROM reservering_extra WHERE reservering_id = ?'
+            );
+            $extraStatement->bind_param('i', $reservationId);
+            $extraStatement->execute();
+            $extraResult = $extraStatement->get_result();
+            while ($extraRow = $extraResult->fetch_assoc()) {
+                $productCode = $extraRow['product_code'];
+                $quantity = (int) $extraRow['aantal'];
+                if (!isset($booking['extras'][$productCode])
+                    || $quantity < 1
+                    || $quantity > $booking['extras'][$productCode]['max_quantity']) {
+                    error_log('Ongeldige extra-regel gevonden voor reservering ' . $reservationId . '.');
+                    $pageError = 'De prijsopgave kon niet worden gecontroleerd. Ga terug naar het overzicht.';
+                    $responseStatus = 422;
+                    break;
+                }
+                $reservationExtras[$productCode] = $quantity;
+            }
+            $extraStatement->close();
+
+            if ($pageError === '') {
+                $pageNotice = 'Dit is een schoolprojectdemo. Er wordt geen betaling uitgevoerd en je reservering is niet definitief bevestigd.';
+            }
+        }
+    } catch (mysqli_sql_exception $exception) {
+        error_log('Prijsopgave laden mislukt: ' . $exception->getMessage());
+        $pageError = 'De reserveringsgegevens zijn tijdelijk niet beschikbaar. Probeer het later opnieuw.';
+        $responseStatus = 503;
+    } finally {
+        if ($conn instanceof mysqli) {
+            $conn->close();
+        }
+    }
+}
+
+$ticketSubtotalCents = 0;
+$extrasSubtotalCents = 0;
+$serviceCostCents = 0;
+$priceLines = [];
+if ($reservation) {
+    $ticketSubtotalCents = (int) round($reservation['unitPrice'] * 100) * $reservation['guestCount'];
+    $priceLines[] = [
+        'label' => $reservation['guestCount'] . ' × ' . $reservation['session'] . ' ticket',
+        'amount' => $ticketSubtotalCents,
+    ];
+    foreach ($reservationExtras as $productCode => $quantity) {
+        $extra = $booking['extras'][$productCode];
+        $lineTotal = (int) round((float) $extra['price'] * 100) * $quantity;
+        $extrasSubtotalCents += $lineTotal;
+        $serviceCostCents += (int) round((float) $extra['service_fee'] * 100) * $quantity;
+        $priceLines[] = [
+            'label' => $quantity . ' × ' . $extra['name'],
+            'amount' => $lineTotal,
+        ];
+    }
+}
+$subtotalCents = $ticketSubtotalCents + $extrasSubtotalCents;
+$totalCents = $subtotalCents + $serviceCostCents;
+$formatCents = static fn(int $amount): string => '€ ' . number_format($amount / 100, 2, ',', '.');
+$termsUrl = trim((string) ($site['terms_url'] ?? ''));
+$termsParts = $termsUrl !== '' ? parse_url($termsUrl) : false;
+$hasTermsUrl = filter_var($termsUrl, FILTER_VALIDATE_URL)
+    && is_array($termsParts)
+    && in_array(strtolower($termsParts['scheme'] ?? ''), ['http', 'https'], true);
+$backHref = $reservation && $reservationId && $reservationToken !== ''
+    ? '../Views/overzicht.php?reservationId=' . $reservationId . '&amp;token=' . rawurlencode($reservationToken)
+    : '../Views/reserveren.php?restore=1';
+$backText = $reservation ? '‹ Terug naar overzicht' : '‹ Terug naar datumkeuze';
+
+if ($pageError !== '') {
+    http_response_code($responseStatus);
+}
+?>
 <!DOCTYPE html>
 <html lang="nl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Betalingspagina</title>
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <!-- Custom CSS -->
+    <title>Reserveringsstatus - Dinner in the Sky</title>
     <link rel="stylesheet" href="../css/betaling.css">
-    <script src="https://kit.fontawesome.com/244845d4fe.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="../css/modern.css">
 </head>
-<body>
-<div class="form-background">
-    <div class="container mt-5">
-        <!-- Witte transparante container -->
-        <div class="row justify-content-center">
-            <div class="col-md-8">
-                <div class="combined-box shadow p-4 rounded">
-                    <!-- Titel in het witte vak met de timer-box rechts -->
-                    <div class="text-center mb-4 d-flex justify-content-between align-items-center">
-                        <h1 class="form-title">Betaling & Winkelwagen <i class="fa-solid fa-cart-shopping"></i></h1>
-                        <div class="timer-box">
-                            <span id="timer" class="fw-bold">10:00</span>
-                            <p id="time-remaining-text" class="mb-0">Tijd resterend</p>
-                        </div>
-                    </div>
-
-                    <hr class="form-divider">
-
-                    <div class="row">
-                        <!-- Linkerkolom: Overzicht Betaling -->
-                        <div class="col-md-6">
-                            <p class="small-text mb-2">Overzicht Betalen</p>
-                            <div class="price-item d-flex justify-content-between">
-                                <span>2x Product 1</span>
-                                <span>€50,00</span>
-                            </div>
-                            <div class="price-item d-flex justify-content-between">
-                                <span>1x Product 2</span>
-                                <span>€15,00</span>
-                            </div>
-                            <div class="price-item d-flex justify-content-between">
-                                <span>3x Product 3</span>
-                                <span>€90,00</span>
-                            </div>
-                            <div class="total d-flex justify-content-between mt-3 pt-3 border-top">
-                                <span><strong>Totaal</strong></span>
-                                <span><strong> € 155,00</strong></span>
-                            </div>
-                        </div>
-
-                        <!-- Rechterkolom: Factuurgegevens -->
-                        <div class="col-md-6">
-                            <!-- Formulier met klantgegevens én reserveringsgegevens -->
-                            <form method="POST" action="../database/verwerk_betaling.php">
-                                <div class="mb-3">
-                                    <label for="firstname" class="form-label">Voornaam</label>
-                                    <input type="text" id="firstname" name="firstname" class="form-control" placeholder="Voer je voornaam in" required>
-                                </div>
-
-                                <div class="mb-3">
-                                    <label for="lastname" class="form-label">Achternaam</label>
-                                    <input type="text" id="lastname" name="lastname" class="form-control" placeholder="Voer je achternaam in" required>
-                                </div>
-
-                                <div class="mb-3">
-                                    <label for="email" class="form-label">E-mailadres</label>
-                                    <input type="email" id="email" name="email" class="form-control" placeholder="Voer je e-mailadres in" required>
-                                </div>
-
-                                <!-- Landen Select -->
-                                <div class="mb-3">
-                                    <label for="country" class="form-label">Land</label>
-                                    <select id="country" name="country" class="form-control" required>
-                                        <option value="" disabled selected>--- Selecteer land ---</option>
-                                        <option value="AF">Afghanistan</option>
-                                        <option value="ZA">Zuid-Afrika</option>
-                                        <option value="AL">Albanië</option>
-                                        <option value="DZ">Algerije</option>
-                                        <option value="DE">Duitsland</option>
-                                        <option value="AD">Andorra</option>
-                                        <option value="AO">Angola</option>
-                                        <option value="AI">Anguilla</option>
-                                        <option value="AQ">Antarctica</option>
-                                        <option value="AG">Antigua en Barbuda</option>
-                                        <option value="AR">Argentinië</option>
-                                        <option value="AM">Armenië</option>
-                                        <option value="AW">Aruba</option>
-                                        <option value="AU">Australië</option>
-                                        <option value="AT">Oostenrijk</option>
-                                        <option value="AZ">Azerbeidzjan</option>
-                                        <option value="BS">Bahama's</option>
-                                        <option value="BH">Bahrein</option>
-                                        <option value="BD">Bangladesh</option>
-                                        <option value="BB">Barbados</option>
-                                        <option value="BE">België</option>
-                                        <option value="BZ">Belize</option>
-                                        <option value="BJ">Benin</option>
-                                        <option value="BM">Bermuda</option>
-                                        <option value="BT">Bhutan</option>
-                                        <option value="BO">Bolivië</option>
-                                        <option value="BA">Bosnië en Herzegovina</option>
-                                        <option value="BW">Botswana</option>
-                                        <option value="BR">Brazilië</option>
-                                        <option value="VG">Britse Maagdeneilanden</option>
-                                        <option value="BG">Bulgarije</option>
-                                        <option value="BF">Burkina Faso</option>
-                                        <option value="BI">Burundi</option>
-                                        <option value="KH">Cambodja</option>
-                                        <option value="CM">Kameroen</option>
-                                        <option value="CA">Canada</option>
-                                        <option value="CV">Kaapverdië</option>
-                                        <option value="CF">Centraal-Afrikaanse Republiek</option>
-                                        <option value="CL">Chili</option>
-                                        <option value="CN">China</option>
-                                        <option value="CO">Colombia</option>
-                                        <option value="KM">Comoren</option>
-                                        <option value="CG">Congo-Brazzaville</option>
-                                        <option value="CD">Congo-Kinshasa</option>
-                                        <option value="CR">Costa Rica</option>
-                                        <option value="HR">Kroatië</option>
-                                        <option value="CU">Cuba</option>
-                                        <option value="CY">Cyprus</option>
-                                        <option value="CZ">Tsjechië</option>
-                                        <option value="DK">Denemarken</option>
-                                        <option value="DJ">Djibouti</option>
-                                        <option value="DM">Dominica</option>
-                                        <option value="DO">Dominicaanse Republiek</option>
-                                        <option value="EC">Ecuador</option>
-                                        <option value="EG">Egypte</option>
-                                        <option value="SV">El Salvador</option>
-                                        <option value="GQ">Equatoriaal-Guinea</option>
-                                        <option value="ER">Eritrea</option>
-                                        <option value="EE">Estland</option>
-                                        <option value="SZ">Eswatini</option>
-                                        <option value="ET">Ethiopië</option>
-                                        <option value="FJ">Fiji</option>
-                                        <option value="FI">Finland</option>
-                                        <option value="FR">Frankrijk</option>
-                                        <option value="GA">Gabon</option>
-                                        <option value="GM">Gambia</option>
-                                        <option value="GE">Georgië</option>
-                                        <option value="GH">Ghana</option>
-                                        <option value="GD">Grenada</option>
-                                        <option value="GR">Griekenland</option>
-                                        <option value="GL">Groenland</option>
-                                        <option value="GT">Guatemala</option>
-                                        <option value="GN">Guinee</option>
-                                        <option value="GW">Guinee-Bissau</option>
-                                        <option value="GY">Guyana</option>
-                                        <option value="HT">Haïti</option>
-                                        <option value="HN">Honduras</option>
-                                        <option value="HU">Hongarije</option>
-                                        <option value="IS">IJsland</option>
-                                        <option value="IN">India</option>
-                                        <option value="ID">Indonesië</option>
-                                        <option value="IQ">Irak</option>
-                                        <option value="IE">Ierland</option>
-                                        <option value="IR">Iran</option>
-                                        <option value="IL">Israël</option>
-                                        <option value="IT">Italië</option>
-                                        <option value="JP">Japan</option>
-                                        <option value="YE">Jemen</option>
-                                        <option value="JO">Jordanië</option>
-                                        <option value="KE">Kenia</option>
-                                        <option value="KG">Kirgizië</option>
-                                        <option value="KI">Kiribati</option>
-                                        <option value="KW">Koeweit</option>
-                                        <option value="LV">Letland</option>
-                                        <option value="LB">Libanon</option>
-                                        <option value="LR">Liberia</option>
-                                        <option value="LY">Libië</option>
-                                        <option value="LI">Liechtenstein</option>
-                                        <option value="LT">Litouwen</option>
-                                        <option value="LU">Luxemburg</option>
-                                        <option value="MG">Madagaskar</option>
-                                        <option value="MY">Maleisië</option>
-                                        <option value="MV">Maldiven</option>
-                                        <option value="MT">Malta</option>
-                                        <option value="MA">Marokko</option>
-                                        <option value="MX">Mexico</option>
-                                        <option value="MD">Moldavië</option>
-                                        <option value="MC">Monaco</option>
-                                        <option value="MN">Mongolië</option>
-                                        <option value="ME">Montenegro</option>
-                                        <option value="MZ">Mozambique</option>
-                                        <option value="NA">Namibië</option>
-                                        <option value="NP">Nepal</option>
-                                        <option value="NL">Nederland</option>
-                                        <option value="NZ">Nieuw-Zeeland</option>
-                                        <option value="NI">Nicaragua</option>
-                                        <option value="NE">Niger</option>
-                                        <option value="NG">Nigeria</option>
-                                        <option value="NO">Noorwegen</option>
-                                        <option value="OM">Oman</option>
-                                        <option value="PK">Pakistan</option>
-                                        <option value="PA">Panama</option>
-                                        <option value="PG">Papoea-Nieuw-Guinea</option>
-                                        <option value="PY">Paraguay</option>
-                                        <option value="PE">Peru</option>
-                                        <option value="PL">Polen</option>
-                                        <option value="PT">Portugal</option>
-                                        <option value="QA">Qatar</option>
-                                        <option value="RO">Roemenië</option>
-                                        <option value="RU">Rusland</option>
-                                        <option value="RW">Rwanda</option>
-                                        <option value="SA">Saoedi-Arabië</option>
-                                        <option value="SN">Senegal</option>
-                                        <option value="RS">Servië</option>
-                                        <option value="SG">Singapore</option>
-                                        <option value="SK">Slowakije</option>
-                                        <option value="SI">Slovenië</option>
-                                        <option value="SB">Solomonseilanden</option>
-                                        <option value="SO">Somalië</option>
-                                        <option value="ZA">Zuid-Afrika</option>
-                                        <option value="ES">Spanje</option>
-                                        <option value="LK">Sri Lanka</option>
-                                        <option value="SD">Soedan</option>
-                                        <option value="SR">Suriname</option>
-                                        <option value="SE">Zweden</option>
-                                        <option value="CH">Zwitserland</option>
-                                        <option value="SY">Syrië</option>
-                                        <option value="TJ">Tadzjikistan</option>
-                                        <option value="TZ">Tanzania</option>
-                                        <option value="TH">Thailand</option>
-                                        <option value="TL">Timor-Leste</option>
-                                        <option value="TG">Togo</option>
-                                        <option value="TO">Tonga</option>
-                                        <option value="TT">Trinidad en Tobago</option>
-                                        <option value="TN">Tunesië</option>
-                                        <option value="TR">Turkije</option>
-                                        <option value="TM">Turkmenistan</option>
-                                        <option value="UG">Oeganda</option>
-                                        <option value="UA">Oekraïne</option>
-                                        <option value="AE">Verenigde Arabische Emiraten</option>
-                                        <option value="GB">Verenigd Koninkrijk</option>
-                                        <option value="US">Verenigde Staten</option>
-                                        <option value="UY">Uruguay</option>
-                                        <option value="UZ">Oezbekistan</option>
-                                        <option value="VU">Vanuatu</option>
-                                        <option value="VA">Vaticaanstad</option>
-                                        <option value="VE">Venezuela</option>
-                                        <option value="VN">Vietnam</option>
-                                        <option value="ZM">Zambia</option>
-                                        <option value="ZW">Zimbabwe</option>
-                                    </select>
-                                </div>
-
-                                <div class="mb-3">
-                                    <label for="address" class="form-label">Adres</label>
-                                    <input type="text" id="address" name="address" class="form-control" placeholder="Voer je adres in" required>
-                                </div>
-
-                                <div class="row">
-                                    <div class="col-md-6 mb-3">
-                                        <label for="zip" class="form-label">Postcode</label>
-                                        <input type="text" id="zip" name="zip" class="form-control" placeholder="1234 AB" required>
-                                    </div>
-                                    <div class="col-md-6 mb-3">
-                                        <label for="city" class="form-label">Woonplaats</label>
-                                        <input type="text" id="city" name="city" class="form-control" placeholder="Amsterdam" required>
-                                    </div>
-                                </div>
-
-                                <div class="mb-3">
-                                    <label for="phone" class="form-label">Telefoonnummer</label>
-                                    <input type="text" id="phone" name="phone" class="form-control" placeholder="Voer je telefoonnummer in (+31...)" required>
-                                </div>
-
-                                <div class="form-check mb-3">
-                                    <input type="checkbox" id="events" name="events" class="form-check-input">
-                                    <label for="events" class="form-check-label">
-                                        Houd mij op de hoogte van de volgende evenementen
-                                    </label>
-                                </div>
-
-                                <div class="form-check mb-3">
-                                    <input type="checkbox" id="terms" name="terms" class="form-check-input" required>
-                                    <label for="terms" class="form-check-label">
-                                        Ik ga akkoord met de <a href="#">Algemene Voorwaarden</a>.
-                                    </label>
-                                </div>
-
-                                <div class="mt-4">
-                                    <button type="submit" class="btn btn-primary w-100">Bestelling afronden</button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<body class="payment-page">
+<main class="payment-card">
+    <a class="back-button payment-back" href="<?= $backHref ?>"><?= $backText ?></a>
+    <h1>Reserverings<wbr>status</h1>
+    <nav class="progress-container" aria-label="Reserveringsstappen">
+        <div class="step active">
+            <div class="circle-container"><div class="circle">1</div></div>
+            <div class="label-container"><div class="label">Datum</div></div>
         </div>
-    </div>
-</div>
+        <div class="line" aria-hidden="true"></div>
+        <div class="step active">
+            <div class="circle-container"><div class="circle">2</div></div>
+            <div class="label-container"><div class="label">Plaatsen</div></div>
+        </div>
+        <div class="line" aria-hidden="true"></div>
+        <div class="step active">
+            <div class="circle-container"><div class="circle">3</div></div>
+            <div class="label-container"><div class="label">Prijsopgave</div></div>
+        </div>
+        <div class="line" aria-hidden="true"></div>
+        <div class="step active" aria-current="step">
+            <div class="circle-container"><div class="circle">4</div></div>
+            <div class="label-container"><div class="label">Status</div></div>
+        </div>
+    </nav>
+    <p class="prototype-note" role="note"><strong>Schoolprojectdemo.</strong> Dit is een tijdelijke prijsopgave. Er wordt geen betaling uitgevoerd en de reservering is niet definitief.</p>
 
-<!-- Bootstrap JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-        crossorigin="anonymous"></script>
-<!-- Externe JavaScript -->
-<script src="../js/phone-validation.js"></script>
+    <?php if ($pageError !== ''): ?>
+        <div class="payment-notice payment-notice-error" role="alert">
+            <h2>Reservering niet beschikbaar</h2>
+            <p><?= htmlspecialchars($pageError, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></p>
+        </div>
+    <?php elseif ($reservation): ?>
+        <section class="reservation-details" aria-labelledby="reservation-details-heading">
+            <h2 id="reservation-details-heading">Jouw reservering</h2>
+            <dl>
+                <div><dt>Datum</dt><dd><?= htmlspecialchars(date('d-m-Y', strtotime($reservation['date'])), ENT_QUOTES, 'UTF-8') ?></dd></div>
+                <div><dt>Sessie</dt><dd><?= htmlspecialchars($reservation['session'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></dd></div>
+                <div><dt>Aantal gasten</dt><dd><?= $reservation['guestCount'] ?></dd></div>
+                <div><dt>Tijdelijk toegewezen tafel</dt><dd><?= $reservation['tableNumber'] ?></dd></div>
+            </dl>
+        </section>
+
+        <section class="payment-summary" aria-labelledby="price-heading">
+            <h2 id="price-heading">Prijsopgave</h2>
+            <?php foreach ($priceLines as $line): ?>
+                <div class="price-item">
+                    <span><?= htmlspecialchars($line['label'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></span>
+                    <span><?= htmlspecialchars($formatCents($line['amount']), ENT_QUOTES, 'UTF-8') ?></span>
+                </div>
+            <?php endforeach; ?>
+            <div class="price-item"><span>Subtotaal</span><span><?= htmlspecialchars($formatCents($subtotalCents), ENT_QUOTES, 'UTF-8') ?></span></div>
+            <div class="price-item"><span>Servicekosten</span><span><?= htmlspecialchars($formatCents($serviceCostCents), ENT_QUOTES, 'UTF-8') ?></span></div>
+            <div class="price-item payment-total"><strong>Totaal</strong><strong><?= htmlspecialchars($formatCents($totalCents), ENT_QUOTES, 'UTF-8') ?></strong></div>
+        </section>
+
+        <div class="payment-notice" role="status">
+            <h2>Geen betaling in deze demo</h2>
+            <p><?= htmlspecialchars($pageNotice, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></p>
+            <p>De tafeltoewijzing is tijdelijk en verloopt over <strong id="timer" data-seconds-remaining="<?= $reservation['secondsRemaining'] ?>">--:--</strong>. Daarna komt de tafel weer vrij.</p>
+            <p id="holdStatus" aria-live="polite"></p>
+            <p>Deze prijsopgave wordt niet afgerekend. Er worden geen betaalgegevens gevraagd.</p>
+        </div>
+        <?php if ($hasTermsUrl): ?>
+            <p class="terms-note"><a href="<?= htmlspecialchars($termsUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" rel="noopener noreferrer">Algemene voorwaarden</a></p>
+        <?php else: ?>
+            <p class="terms-note">Juridische voorwaarden zijn niet opgenomen in deze schooldemo.</p>
+        <?php endif; ?>
+    <?php endif; ?>
+
+    <a class="payment-home-link" href="../index.php">Terug naar de homepage</a>
+</main>
+<script src="../js/betaal.js"></script>
 </body>
 </html>

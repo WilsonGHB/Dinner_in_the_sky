@@ -1,243 +1,150 @@
-/* Algemene styling */
-body {
-    font-family: Arial, sans-serif;
-    background-image: url('https://cdn.concreteplayground.com/content/uploads/2017/11/dinner-in-the-sky-e1510773222853.jpg'); /* Voeg je gewenste achtergrondafbeelding toe */
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
+.payment-page {
+    box-sizing: border-box;
+    display: grid;
+    width: 100%;
+    min-width: 0;
     margin: 0;
-    padding: 0;
-    font-size: 1rem; /* Standaard lettergrootte toegevoegd */
-    line-height: 1.5; /* Ruimte tussen tekst voor betere leesbaarheid */
+    min-height: 100vh;
+    place-items: center;
+    padding: clamp(16px, 4vw, 48px);
+    background:
+        linear-gradient(rgba(12, 38, 58, 0.72), rgba(12, 38, 58, 0.72)),
+        url('../afbeeldignen/Betalings-pagina-achtergrond.webp') center / cover fixed !important;
 }
 
-/* Witte container met transparant effect */
-.combined-box {
-    background-color: rgba(255, 255, 255, 0.95); /* Iets meer transparantie */
-    padding: 2.5rem;
-    border-radius: 0.625rem;
-    box-shadow: 0 0.25rem 0.625rem rgba(0, 0, 0, 0.3); /* Subtiele schaduw verbeterd */
-    max-width: 50rem; /* Limiteer de maximale breedte */
-    margin: 1.25rem auto; /* Voeg automatische marges toe */
+.payment-card {
+    box-sizing: border-box;
+    width: min(100%, 760px);
+    min-width: 0;
+    padding: clamp(22px, 5vw, 48px);
+    border: 1px solid rgba(16, 42, 67, 0.08);
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 24px 70px rgba(8, 24, 38, 0.24);
 }
 
-/* Titel met een lijn eronder */
-.form-title {
-    font-weight: bold;
-    font-size: 1.75rem; /* Iets grotere tekst voor de titel */
-    color: #333;
-    text-align: center; /* Gecentreerde titel */
+.payment-card h1 {
+    margin: 20px 0 28px;
+    color: #102a43;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
 }
 
-.form-divider {
-    width: 100%; /* Maak lijn iets kleiner dan de container */
-    height: 0.0625rem; /* Maak de lijn dikker */
-    background-color: #000000; /* Zwarte kleur */
-    margin: 0.625rem auto 1.25rem; /* Gecentreerde lijn met ruimte */
+.payment-card h2 {
+    margin: 0 0 16px;
+    color: #102a43;
+    font-size: 1.15rem;
 }
 
-select {
-    padding: 0.3125rem; /* Voeg extra ruimte binnenin de select-box toe */
-    line-height: 1.5; /* Zorg ervoor dat de tekst niet wordt afgesneden */
+.payment-back {
+    display: inline-flex;
+    margin: 0;
 }
 
-/* Kleine tekst zoals "Overzicht Betalen" */
-.small-text {
-    font-size: 0.875rem;
-    color: #555; /* Iets lichter grijs dan de standaard tekst */
-    margin-bottom: 0.625rem;
+.reservation-details,
+.payment-summary {
+    margin-top: 24px;
+    padding: 22px;
+    border: 1px solid #dfe9ee;
+    border-radius: 16px;
+    background: #f8fbfc;
 }
 
-/* Winkelwagen Items */
-.price-item {
+.reservation-details dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+}
+
+.reservation-details dl > div {
+    min-width: 0;
+}
+
+.reservation-details dt {
+    color: #526879;
+    font-size: 0.86rem;
+}
+
+.reservation-details dd {
+    margin: 4px 0 0;
+    color: #102a43;
+    font-weight: 800;
+}
+
+.payment-summary .price-item {
     display: flex;
     justify-content: space-between;
-    font-size: 1rem; /* Consistente tekstgrootte */
-    padding: 0.625rem 0;
-    border-bottom: 0.0625rem solid #ddd; /* Scheiding tussen items */
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e4edf1;
+    color: #243b53;
 }
 
-.total {
-    padding-top: 0.9375rem;
-    font-weight: bold;
-    font-size: 1.125rem; /* Grotere tekst voor het totaal */
-    color: #000000; /* Zwarte kleur voor het totaalbedrag */
-    border-top: 0.0625rem solid #ddd; /* Lijn erboven */
-    margin-top: 0.625rem;
+.payment-summary .price-item > :last-child {
+    flex: 0 0 auto;
+    text-align: right;
 }
 
-/* Styling van de formulier invulvelden */
-.form-control {
-    background-color: #f7f8fa; /* Subtiele grijze achtergrond */
-    border: 0.0625rem solid #ddd;    /* Zachtere grijze rand */
-    color: #333;               /* Tekstkleur */
-    height: 2.5rem;              /* Consistente hoogte voor de invoervelden */
-    border-radius: 0.3125rem;        /* Licht afgeronde hoeken */
-    padding: 0.625rem;             /* Binnenmarge voor betere ruimte */
-    font-size: 1rem;           /* Consistente tekstgrootte */
+.payment-summary .payment-total {
+    margin-top: 4px;
+    border-bottom: 0;
+    color: #102a43;
+    font-size: 1.2rem;
 }
 
-/* Dropdown-stijl (select) */
-.form-control select {
-    background-color: #f7f8fa;
-    border-radius: 0.3125rem;
-    padding: 0.3125rem;
+.payment-notice {
+    margin-top: 24px;
+    padding: 20px;
+    border-left: 4px solid #b7791f;
+    border-radius: 12px;
+    background: #fff8eb;
+    color: #49320b;
 }
 
-/* Speciale focusstijl (wanneer iemand in een veld aan het typen is) */
-.form-control:focus {
-    background-color: #ffffff; /* Witte achtergrond wanneer het veld actief is */
-    border: 0.0625rem solid #007bff; /* Blauwe rand om het veld */
-    outline: none;             /* Verwijder standaard blauwe outline van browsers */
-    box-shadow: none; /* Schaduw toegevoegd bij focus */
+.payment-notice h2 {
+    color: #49320b;
 }
 
-.form-control:valid {
-    background-color: #ffffff; /* Wit blijven na een geldige invoer */
-    border-color: #28a745;     /* Groene rand bij geldige invoer */
+.payment-notice p:last-child {
+    margin-bottom: 0;
 }
 
-.form-control:invalid {
-    background-color: #D9D9D9; /* Wit blijven bij ongeldige invoer */
-    border-color: #dc3545;     /* Rode rand bij ongeldige invoer */
+.payment-notice-error {
+    border-left-color: #b42318;
+    background: #fff1f0;
+    color: #681b15;
 }
 
-/* Checkbox-styling */
-.form-check-label a {
-    color: #007bff; /* Blauwe links */
-    text-decoration: none;
+.payment-notice-error h2 {
+    color: #681b15;
 }
 
-.form-check-label a:hover {
-    text-decoration: underline; /* Onderlijning bij hover */
+.terms-note {
+    margin-top: 18px;
+    color: #526879;
+    font-size: 0.9rem;
 }
 
-.form-check-label {
-    font-size: 0.875rem;
-    color: #333;
+.terms-note a,
+.payment-home-link {
+    color: #174f78;
+    font-weight: 700;
 }
 
-/* Knop stijl */
-button.btn-primary {
-    background-color: #007bff;
-    color: white;
-    border: none;
-    font-size: 1rem;
-    font-weight: bold;
-    padding: 0.75rem;
-    width: 100%;
-    border-radius: 0.3125rem;
-    transition: background-color 0.3s ease, transform 0.2s ease;
+.payment-home-link {
+    display: inline-block;
+    margin-top: 24px;
 }
 
-button.btn-primary:hover {
-    background-color: #0056b3; /* Donkerdere blauwe kleur bij hover */
-    color: #fff;               /* Witte tekst */
-    transform: scale(1.02);    /* Lichte vergroting bij hover */
-}
-
-/* Flex container voor titel en timer */
-.text-center {
-    display: flex;
-    justify-content: space-between; /* Titel links, timer rechts */
-    align-items: center; /* Verticaal centreren */
-    gap: 0.9375rem; /* Ruimte tussen de titel en de timer */
-}
-
-/* Timer box styling */
-.timer-box {
-
-}
-
-/* Timer tekst (grote cijfers) */
-.timer-box #timer {
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: #FC5958;
-    display: block;
-}
-
-/* Timer onderste tekst */
-.timer-box #time-remaining-text {
-    font-size: 0.8rem;
-    color: #FC5958;
-}
-
-/* Responsiviteit voor kleinere schermen */
-@media (max-width: 1440px) {
-    .combined-box {
-        padding: 2rem;
-        max-width: 45rem;
-    }
-    .form-title {
-        font-size: 1.5rem;
-    }
-    .form-divider {
-        width: 90%;
-    }
-    .form-control {
-        height: 2.25rem;
-        padding: 0.5rem;
-        font-size: 0.875rem;
-    }
-    .small-text {
-        font-size: 0.8125rem;
-    }
-    button.btn-primary {
-        font-size: 0.875rem;
-        padding: 0.625rem;
-    }
-    .text-center {
-        flex-direction: column;
-        align-items: center;
-        gap: 0.625rem;
-    }
-    .timer-box {
-        margin-top: 0.625rem;
-        width: 100%;
-    }
-}
-
-@media (max-width: 768px) {
-    .small-text {
-        font-size: 0.8125rem; /* Iets kleinere tekst voor mobiel */
-    }
-    .form-control {
-        height: 2.25rem; /* Kleinere hoogte van het invoerveld */
-    }
-    button.btn-primary {
-        font-size: 0.875rem; /* Kleiner lettertype voor knoppen */
-    }
-    .form-title {
-        font-size: 1.5rem; /* Iets kleinere titel op mobiel */
-    }
-    .form-divider {
-        width: 70%; /* Maak lijn iets breder op kleine schermen */
-    }
-    .text-center {
-        flex-direction: column; /* Titel en timer onder elkaar */
-        align-items: center; /* Centreer beide elementen */
-        gap: 0.625rem; /* Ruimte tussen titel en timer */
+@media (max-width: 520px) {
+    .payment-page {
+        padding: 12px;
+        background-attachment: scroll;
     }
 
-    .timer-box {
-        margin-top: 0.625rem;
-        width: 100%; /* Timer neemt volledige breedte */
-    }
-}
-
-/* Responsiviteit voor grotere schermen */
-@media (min-width: 1200px) {
-    .combined-box {
-        max-width: 60rem; /* Grotere maximale breedte op grote schermen */
-    }
-    .form-title {
-        font-size: 2rem; /* Grotere titel op grote schermen */
-    }
-    .form-divider {
-        width: 100%; /* Volledige breedte lijn op grote schermen */
-    }
-    button.btn-primary {
-        font-size: 1.125rem; /* Groter lettertype voor knoppen */
+    .reservation-details dl {
+        grid-template-columns: 1fr;
+        gap: 12px;
     }
 }

@@ -79,6 +79,7 @@ ul, ol {
 .hero-img {
     height: 100%;
     object-fit: cover;
+    object-position: center;
     transition: opacity .7s ease-in;
     width: 100%;
     z-index: 0;
@@ -87,16 +88,16 @@ ul, ol {
 }
 
 .hero-content {
-    position: absolute; /* Zet de tekst bovenop de afbeelding */
-    z-index: 1; /* Zorg dat deze bovenop elementen met een lagere z-index ligt */
-    text-align: center; /* Centreer de tekst horizontaal */
-    color: white; /* Zorg voor contrast met achtergrond */
+    position: absolute;
+    z-index: 1;
+    text-align: center;
+    color: white;
     max-width: 600px;
-    top: 50%; /* Positioneer het in het midden van de container */
+    top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%); /* Breng de tekst exact in het midden */
-    background-color: rgba(0, 0, 0, 0.5); /* Optioneel: donkere achtergrond om de tekst beter zichtbaar te maken */
-    padding: 20px; /* Voeg wat ruimte rondom de tekst toe */
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 20px;
     border-radius: 10px;
     display: block;
     unicode-bidi: isolate;
@@ -172,7 +173,9 @@ div.content-container div {
 
 .image-container img {
     width: 100%; /* Zorgt ervoor dat de afbeelding de volledige breedte benut */
-    height: auto; /* Zorgt ervoor dat de verhoudingen correct blijven */
+    height: clamp(260px, 32vw, 420px); /* Behoudt een stabiele afbeeldingshoogte */
+    object-fit: cover;
+    object-position: center;
     border-radius: 90px 0; /* Neemt dezelfde afgeronde hoeken over indien aanwezig */
     display: block; /* Zorgt ervoor dat er geen extra witruimte ontstaat */
     margin: 0;

@@ -26,7 +26,7 @@ body, html {
 
     /* Achtergrond met gradient effect (pas URL aan indien nodig) */
     background: radial-gradient(circle, rgba(20, 79, 107, 0) 60%, rgba(20, 79, 107, 0.5) 100%) 0% 0% / cover,
-    url('https://images.unsplash.com/photo-1551218808-94e220e084d2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNjUyOXwwfDF8c2VhcmNofDF8fGVhdGluZ3xlbnwwfHx8fDE2OTI3NzUyMzY&ixlib=rb-1.2.1&q=80&w=1080`') center center no-repeat transparent;
+    url('../afbeeldignen/homepage-dinnerinthesky-tafel2.jpg') center center no-repeat transparent;
     background-size: cover;
 }
 
@@ -217,101 +217,141 @@ h4.underline::after {
     justify-content: center; /* Zorgt ervoor dat de tafels gecentreerd zijn */
 }
 
+/* Stijl voor elke tafelcard */
 .table-card {
-    border: 1px solid #ddd;
-    padding: 20px;
-    text-align: center;
-    background-color: #fff;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Voeg een schaduw toe voor een mooi effect */
-    border-radius: 10px; /* Ronde hoeken voor een zachter uiterlijk */
-    transition: transform 0.3s ease; /* Voeg een overgang toe voor schaalvergroting */
+    width: 200px;
+    height: 250px;
+    padding: 15px;
+    background-color: #f1f1f1;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
 }
 
-.table-card:hover {
-    transform: scale(1.05); /* Vergroot de kaart iets bij hover */
+/* Kleur voor verschillende tafelstatussen */
+.table-card.beschikbaar {
+    background-color: grey; /* Lichtgroen voor beschikbare tafels */
 }
 
+.table-card.bezet {
+    background-color: #FF6347; /* Rood voor bezette tafels */
+}
+
+.table-card.reserved {
+    background-color: #FFD700; /* Geel voor gereserveerde tafels */
+}
+
+/* Stijl voor de tafelcirkel (waar de stoelen in worden geplaatst) */
 .table-circle {
-    position: relative;
-    width: 150px;
+    width: 100%;
     height: 150px;
-    margin: 0 auto;
+    background-color: #EAEAEA;
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Stijl voor de stoelen-container */
+.seats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px; /* Ruimte tussen de stoelen */
+    width: 100%;
+    max-width: 70px; /* Max breedte voor de stoelen in de tafelcirkel */
+    position: relative;
+    margin-top: 20px; /* Ruimte boven de stoelen */
+}
+
+/* De rechterkant van de stoelen */
+.seats .seat-left,
+.seats .seat-right {
+    display: flex;
+    flex-direction: column; /* Plaats stoelen onder elkaar */
+    justify-content: space-between;
+    gap: 10px; /* Ruimte tussen stoelen */
+}
+
+/* Stoelen */
+.seat-circle {
+    width: 30px;
+    height: 30px;
+    background-color: #D3D3D3; /* Standaard kleur voor stoelen */
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #f0f0f0;
-    overflow: hidden;
-    transition: background-color 0.3s ease; /* Voeg een overgang toe voor de achtergrondkleur */
+    font-size: 12px;
+    color: white;
 }
 
-.table-info {
-    text-align: center;
-    z-index: 2;
+/* Kleur voor verschillende stoelstatussen */
+.seat-circle.beschikbaar {
+    background-color: #32CD32; /* Groen voor beschikbare stoelen */
 }
 
-.table-info h5 {
-    margin: 0;
-    font-size: 16px;
+.seat-circle.bezet {
+    background-color: #DC143C; /* Rood voor bezette stoelen */
 }
 
-.table-info p {
-    margin: 5px 0;
-    font-size: 14px;
+/* Plaats de stoelen in twee kolommen */
+.seats .seat-left {
+    flex: 1; /* Zorg ervoor dat deze kolom evenveel ruimte inneemt */
 }
 
-.seats {
+.seats .seat-right {
+    flex: 1; /* Zorg ervoor dat deze kolom ook ruimte inneemt */
+}
+
+/* Zorg dat er voldoende ruimte is tussen de twee rijen */
+.seats .seat-left, .seats .seat-right {
     position: absolute;
-    display: grid;
-    grid-template-columns: repeat(2, auto);
-    grid-template-rows: repeat(2, auto);
-    gap: 10px;
-    width: 100%;
-    height: 100%;
-    align-items: center;
-    justify-items: center;
     top: 0;
 }
 
-.seat-circle {
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background-color: #ddd;
-    transition: background-color 0.3s ease; /* Voeg een overgang toe voor de achtergrondkleur */
+/* Voor de rijen die boven de tafel moeten komen */
+.seats .seat-left {
+    margin-left: -10px;
 }
 
-.seat-circle.available {
-    background-color: #4caf50; /* Groene kleur voor beschikbare stoel */
+/* Voor de stoelen die aan de rechterkant zitten */
+.seats .seat-right {
+    margin-right: -10px;
 }
 
-.seat-circle.occupied {
-    background-color: #f44336; /* Rode kleur voor bezette stoel */
+/* Stijl voor tafelinformatie */
+.table-info {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 14px;
 }
 
-.table-circle.available {
-    background-color: #e8f5e9; /* Lichtgroen voor beschikbare tafel */
+.table-info h5 {
+    font-size: 16px;
+    font-weight: bold;
 }
 
-.table-circle.occupied {
-    background-color: #ffebee; /* Lichtrood voor bezette tafel */
+.table-info p {
+    font-size: 14px;
 }
 
-.table-circle:hover {
-    transform: scale(1.1);
-    transition: 0.3s ease;
+/* Kleur voor beschikbare stoelen */
+.beschikbaar {
+    background-color: green;
+    color: white;
 }
 
-.table-card.available:hover .table-circle {
-    background-color: #c8e6c9; /* Donkergroen bij hover voor beschikbare tafel */
+/* Kleur voor bezette stoelen */
+.bezet {
+    background-color: #14326f;
+    color: white;
 }
-
-.table-card.occupied:hover .table-circle {
-    background-color: #ffcdd2; /* Donkerrood bij hover voor bezette tafel */
-}
-
-
-
 
 /* ≤1440px */
 @media (max-width: 1440px) {

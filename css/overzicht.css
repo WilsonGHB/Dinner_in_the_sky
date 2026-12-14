@@ -27,7 +27,7 @@ body, html {
 
     /* Achtergrond met gradient effect (pas URL aan indien nodig) */
     background: radial-gradient(circle, rgba(20, 79, 107, 0) 60%, rgba(20, 79, 107, 0.5) 100%) 0% 0% / cover,
-    url('https://bookings.dinnerinthesky.be/sidebar/dits_waterloo_2025.jpg') center center no-repeat transparent;
+    url('../afbeeldignen/homepage-dinnerinthesky-tafel2.jpg') center center no-repeat transparent;
     background-size: cover;
 }
 
@@ -340,43 +340,6 @@ h4.underline::after {
 .add-button:hover {
     background-color: rgb(28, 106, 140); /* Donkerder blauw bij hover */
 }
-
-.summary-box {
-    background-color: rgb(255, 255, 255);
-    border-radius: 1.5rem; /* 24px */
-    box-shadow: rgba(36, 141, 193, 0.15) 0px 4px 0px;
-    margin-bottom: 2rem;
-    overflow: hidden;
-    padding: 2rem;
-}
-
-
-.summary-button {
-    border-radius: 24px;
-    background-color: rgb(36, 141, 193);
-    outline: none;
-    border: none;
-    color: rgb(255, 255, 255);
-    padding: 0.75rem 1.25rem;
-    margin-bottom: 1rem;
-    cursor: pointer;
-    box-shadow: rgba(36, 141, 193, 0.15) 0px 4px 0px;
-    transition: box-shadow 0.2s, background-color 0.2s, margin-top 0.2s;
-    width: 100%;
-    text-align: center;
-    font-size: 16px;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-}
-
-.summary-button:hover {
-    background-color: rgb(30, 120, 165);
-    box-shadow: rgba(36, 141, 193, 0.25) 0px 6px 0px;
-}
-
 
 /* Media query voor grotere schermen */
 @media (max-width: 1440px) {

@@ -8,6 +8,36 @@ body, html {
     background-color: #D8EDF8;
 }
 
+body {
+    overflow-x: hidden;
+}
+
+.main-container,
+.right-container {
+    min-height: 100dvh;
+}
+
+.right-container {
+    height: auto;
+    overflow-y: visible;
+}
+
+#calendar,
+.fc {
+    width: 100%;
+    max-width: none;
+}
+
+#calendar {
+    height: auto;
+    min-height: 0;
+}
+
+.fc .fc-view-harness {
+    height: auto !important;
+    min-height: 0;
+}
+
 /* De hoofdcontainer */
 .main-container {
     display: flex; /* Flex layout voor linker en rechter container */
@@ -29,7 +59,7 @@ body, html {
 
     /* Achtergrond met gradient effect (pas URL aan indien nodig) */
     background: radial-gradient(circle, rgba(20, 79, 107, 0) 60%, rgba(20, 79, 107, 0.5) 100%) 0% 0% / cover,
-    url('https://bookings.dinnerinthesky.be/sidebar/dits_waterloo_2025.jpg') center center no-repeat transparent;
+    url('../afbeeldignen/homepage-dinnerinthesky-tafel2.jpg') center center no-repeat transparent;
     background-size: cover;
 }
 
@@ -309,32 +339,50 @@ h4.underline::after {
 
 /* Kleur voor gewone dagen */
 .fc-daygrid-day {
-    background-color: #ffffff; /* Witte achtergrond */
-    color: #000; /* Zwarte tekst */
-    border:  1px solid #1b6a96;
-    justify-content: center; /* Horizontaal centreren */
-    align-items: center;
+    background-color: #ffffff;
+    color: #000;
+    border: 1px solid #d7e5ec;
+    border-radius: 0;
+}
 
+.fc-daygrid-day-frame {
+    min-height: 68px;
+}
+
+.fc-daygrid-day-top {
+    justify-content: flex-end;
+}
+
+.fc-daygrid-day.past-date,
+.fc-daygrid-day.past-date .fc-daygrid-day-number {
+    color: #b8c1c8;
+    cursor: default;
+    pointer-events: none;
+}
+
+.fc-daygrid-day.past-date {
+    background: #f7fafb;
 }
 
 .fc-daygrid-day-number {
-    color: #000000; /* Stel hier de gewenste kleur in (bijvoorbeeld blauw) tekst! */
-    font-size: 1rem; /* Extra: Pas de grootte van de cijfers aan, indien nodig */
-    font-weight: bold; /* Maak de cijfers vetgedrukt */
-    display: inline-block; /* Zorgt ervoor dat de cijferinhoud als een blokje wordt weergegeven */
-    width: 30px; /* Breedte van de cirkel */
-    height: 30px; /* Hoogte van de cirkel (gelijk aan breedte voor perfecte cirkel) */
-    line-height: 30px; /* Zorg dat de tekst verticaal gecentreerd is */
-    text-align: center; /* Zorg dat de tekst horizontaal gecentreerd is */
-    border: 2px solid #1b6a96; /* Gekleurde rand (pas de kleur aan naar wens) */
-    border-radius: 50%; /* Maakt het een cirkel */
-    background-color: transparent; /* Laat de achtergrond van de cirkel transparant */
-    margin: 8px auto; /* Voegt ruimte rondom het cijfer toe */
+    color: #102a43;
+    font-size: 0.9rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background-color: transparent;
+    margin: 5px;
 }
 
 .fc-daygrid-day {
-    border-radius: 140px; /* Stel hier de gewenste afgeronde hoeken in */
-    background-color: #ffffff; /* Optioneel: Pas de achtergrondkleur van de dagvakken aan */
+    border-radius: 0;
+    background-color: #ffffff;
 }
 
 .fc-daygrid-day-number {
@@ -559,84 +607,8 @@ h4.underline::after {
 }
 
 
-.block-container {
-    display: grid;
-    gap: 0.75rem;
-    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
-    margin-bottom: 2rem;
-}
-
-.block {
-    border-radius: 24px;
-    background-color: rgb(255, 255, 255);
-    text-align: center;
-    font-size: 1.25rem;
-    padding: 1rem;
-    box-shadow: rgba(36, 141, 193, 0.15) 0px 4px 0px;
-    transition: box-shadow 0.2s, background-color 0.2s, margin-top 0.2s, margin-bottom 0.2s;
-    user-select: none;
-    cursor: pointer;
-}
-
-/*.block-container  {*/
-/*    border-radius: 24px;*/
-/*    background-color: rgb(255, 255, 255);*/
-/*    text-align: center;*/
-/*    font-size: 1.25rem;*/
-/*    padding: 1rem;*/
-/*    box-shadow: rgba(36, 141, 193, 0.15) 0px 4px 0px;*/
-/*    transition: box-shadow 0.2s, background-color 0.2s, margin-top 0.2s, margin-bottom 0.2s;*/
-/*    user-select: none;*/
-/*    cursor: pointer;*/
-/*}*/
-
-
-.block-title {
-    font-size: 1rem;
-    color: rgb(35, 31, 32);
-    margin-bottom: 0.25rem;
-    font-weight: 600;
-}
-
-
-.block-subtitle {
-    font-size: 1rem;
-    color: rgb(36, 141, 193);
-    margin-bottom: 0rem;
-    font-weight: 400;
-}
-
-.block.active .block-subtitle {
-    color: #fff; /* Witte kleur voor actieve ondertitel */
-}
-
-.block.active .block-title {
-    color: #ffffff; /* Blauwe kleur voor actieve titel */
-}
-
 .fc-theme-standard .fc-scrollgrid {
     border: none;
-}
-
-.block {
-    border-radius: 24px;
-    background-color: rgb(255, 255, 255);
-    text-align: center;
-    font-size: 1.25rem;
-    padding: 1rem;
-    box-shadow: rgba(36, 141, 193, 0.15) 0px 4px 0px;
-    transition: box-shadow 0.2s, background-color 0.2s, margin-top 0.2s, margin-bottom 0.2s;
-    user-select: none;
-    cursor: pointer;
-}
-
-.block.active {
-    background-color: #248DC1; /* Lichte achtergrondkleur als voorbeeld */
-}
-
-.block:hover {
-    transform: scale(1.05); /* Vergroot het blok een beetje */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Voeg een schaduw toe voor een zwevend effect */
 }
 
 .button-container {
@@ -738,22 +710,6 @@ button {
 
 
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.block {
-    opacity: 0;
-    animation: fadeIn 0.5s ease forwards;
-}
-
 #guestCountDisplay {
     font-size: 1.5rem;
     margin: 0 10px;
@@ -831,6 +787,10 @@ button {
         width: 30px; /* Kleiner formaat voor de cirkels */
         height: 30px; /* Zorg dat het evenredig kleiner wordt */
         font-size: 1rem; /* Verklein het lettertype van de cirkels */
+    }
+
+    .fc-daygrid-day-frame {
+        min-height: 52px;
     }
 }
 

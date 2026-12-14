@@ -37,26 +37,3 @@ document.addEventListener("DOMContentLoaded", () => {
         this.value = value;
     });
 });
-
-// Beginwaarden van de timer (in seconden)
-let countdownTime = 10 * 60; // 10 minuten
-const timerElement = document.getElementById('timer'); // Timer element
-
-// Functie om de timer bij te werken
-function updateTimer() {
-    const minutes = Math.floor(countdownTime / 60); // Bereken minuten
-    const seconds = countdownTime % 60; // Bereken resterende seconden
-    timerElement.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`; // Format: MM:SS
-
-    countdownTime--; // Verminder de tijd met 1 seconde
-
-    // Stop de timer wanneer deze nul bereikt
-    if (countdownTime < 0) {
-        clearInterval(timerInterval); // Stop de afteltimer
-        timerElement.textContent = "00:00"; // Reset de timerweergave naar 00:00
-    }
-}
-
-// Timer starten
-updateTimer(); // Direct bijwerken bij het laden van de pagina
-const timerInterval = setInterval(updateTimer, 1000); // Update de timer elke seconde

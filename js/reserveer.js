@@ -1,60 +1,115 @@
-const generateSessions = (startDate, endDate) => {
-    const sessions = { lunch: {}, dinner1: {}, dinner2: {}, tapas: {}, cocktail: {} };
+const formatLocalDate = (date) => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+};
+
+const generateSessions = (startDate, endDate, sessionConfig) => {
+    const sessions = {};
     let currentDate = new Date(startDate);
     const lastDate = new Date(endDate);
     while (currentDate <= lastDate) {
-        const dateStr = currentDate.toISOString().split('T')[0];
+        const dateStr = formatLocalDate(currentDate);
         const dayOfWeek = currentDate.getDay();
-        sessions.lunch[dateStr] = ['12:00', '13:30'];
-        sessions.dinner1[dateStr] = ['18:00', '19:30'];
-        sessions.dinner2[dateStr] = ['19:30', '21:00'];
-        if (dayOfWeek === 0 || dayOfWeek === 6) {
-            sessions.tapas[dateStr] = ['15:00', '16:00'];
-            sessions.cocktail[dateStr] = ['20:00'];
-        }
+        sessions[dateStr] = Object.entries(sessionConfig)
+            .filter(([, details]) => details.available_days.includes(dayOfWeek))
+            .map(([name]) => name);
         currentDate.setDate(currentDate.getDate() + 1);
     }
     return sessions;
 };
 
-const sessions = generateSessions(new Date(), new Date('2025-09-24'));
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+const endDate = new Date(today);
+const reservationConfig = JSON.parse(document.getElementById('reservation-config').textContent);
+endDate.setFullYear(endDate.getFullYear() + reservationConfig.booking_horizon_years);
+const calendarEndDate = new Date(endDate);
+calendarEndDate.setDate(calendarEndDate.getDate() + 1);
+const sessions = generateSessions(today, endDate, reservationConfig.sessions);
 let selectedDateGlobal = null;
 let selectedSession = null;
 
 document.addEventListener('DOMContentLoaded', function () {
     const calendarEl = document.getElementById('calendar');
+    const errorEl = document.getElementById('reservationError');
+    const maxGuests = Number(reservationConfig.max_guests);
+    const shouldRestore = new URLSearchParams(window.location.search).get('restore') === '1';
+    const reservationStorageKeys = [
+        'reservationDate',
+        'reservationSession',
+        'reservationGuestCount',
+        'reservationExtras',
+        'reservationTableId',
+        'reservationId',
+        'totaalPrijs',
+        'reservationSubtotal',
+        'reservationServiceCosts',
+        'reservationUnitPrice'
+    ];
+    if (!shouldRestore) {
+        reservationStorageKeys.forEach(key => sessionStorage.removeItem(key));
+    }
+    const storedDate = shouldRestore ? sessionStorage.getItem('reservationDate') : null;
+    const storedSession = shouldRestore ? sessionStorage.getItem('reservationSession') : null;
+    const storedGuestCount = shouldRestore ? Number(sessionStorage.getItem('reservationGuestCount')) : 0;
+    const initialDate = storedDate && storedDate >= formatLocalDate(today) && storedDate <= formatLocalDate(endDate)
+        ? storedDate
+        : formatLocalDate(today);
     const calendar = new FullCalendar.Calendar(calendarEl, {
         locale: 'nl',
         initialView: 'dayGridMonth',
+        initialDate,
+        height: 'auto',
+        contentHeight: 'auto',
         headerToolbar: { left: 'prev', center: 'title', right: 'next' },
         events: [],
-        editable: true,
         selectable: true,
-        dayMaxEvents: true,
+        validRange: {
+            end: formatLocalDate(calendarEndDate)
+        },
+        selectAllow: function (selectInfo) {
+            return selectInfo.start >= today && selectInfo.end <= calendarEndDate;
+        },
+        dayCellClassNames: function (arg) {
+            return arg.date < today ? ['past-date'] : [];
+        },
+
         select: function (info) {
-            selectedDateGlobal = info.startStr;
-            updateSessions(info.startStr);
-            highlightSelectedDay(info.startStr);
+            if (info.start < today) return;
+            selectDate(info.startStr);
+        },
+
+        dateClick: function (info) {
+            if (info.date < today) return;
+            selectDate(info.dateStr);
         }
     });
     calendar.render();
 
-    function getAvailableSessions(selectedDate) {
-        return {
-            lunch: sessions.lunch[selectedDate] || [],
-            dinner1: sessions.dinner1[selectedDate] || [],
-            dinner2: sessions.dinner2[selectedDate] || [],
-            tapas: sessions.tapas[selectedDate] || [],
-            cocktail: sessions.cocktail[selectedDate] || []
-        };
+    function selectDate(date) {
+        errorEl.textContent = '';
+        if (date !== storedDate) {
+            sessionStorage.removeItem('reservationExtras');
+        }
+        selectedDateGlobal = date;
+        selectedSession = null;
+        document.querySelectorAll('.block').forEach(block => {
+            block.classList.remove('active');
+            block.setAttribute('aria-pressed', 'false');
+            block.querySelector('.block-selection-status').textContent = 'Niet geselecteerd';
+        });
+        document.querySelector('.button-container').style.display = 'none';
+        document.getElementById('chooseGuestsText').style.display = 'none';
+        document.getElementById('gaVerderButton').style.display = 'none';
+        updateSessions(date);
+        highlightSelectedDay(date);
     }
 
-    const sessionTypes = [
-        { key: 'lunch', title: 'Lunch' },
-        { key: 'dinner1', title: 'Dinner 1' },
-        { key: 'dinner2', title: 'Dinner 2' },
-        { key: 'cocktail & tapas', title: 'Cocktail & Tapas' }
-    ];
+    function getAvailableSessions(selectedDate) {
+        return sessions[selectedDate] || [];
+    }
 
     function updateSessions(selectedDate) {
         const sessionsContainer = document.getElementById('sessions-container');
@@ -68,48 +123,52 @@ document.addEventListener('DOMContentLoaded', function () {
         const blocks = blockContainer.querySelectorAll('.block');
         let hasSessions = false;
 
-        blocks.forEach((block, index) => {
-            if (index >= sessionTypes.length) return;
-            const { key, title } = sessionTypes[index];
-            const blockTitle = block.querySelector('.block-title');
+        blocks.forEach(block => {
+            const sessionName = block.dataset.sessionName;
+            const details = reservationConfig.sessions[sessionName];
             const blockSubtitles = block.querySelectorAll('.block-subtitle');
-            blockTitle.textContent = title;
+            const isAvailable = availableSessions.includes(sessionName);
+            const matchesCategory = selectedCategory === 'all'
+                || details.category === selectedCategory;
+            const shouldDisplay = isAvailable && matchesCategory;
 
-            const sessionTimes = availableSessions[key] || [];
-            let shouldDisplay = true;
-
-            if (selectedCategory !== 'all' && selectedCategory !== key) {
-                if (selectedCategory === 'dinner' && (key === 'dinner1' || key === 'dinner2')) {
-                    shouldDisplay = true;
-                } else {
-                    shouldDisplay = false;
-                }
-            }
-
-            if (key === 'cocktail & tapas') {
-                if (availableSessions.cocktail.length > 0 || availableSessions.tapas.length > 0) {
-                    blockSubtitles[0].textContent = `Welkom ${availableSessions.cocktail[0] || ''}`;
-                    blockSubtitles[1].textContent = `Take-off ${availableSessions.tapas[0] || ''}`;
-                    shouldDisplay = selectedCategory === 'all' || selectedCategory === 'cocktail & tapas';
-                } else {
-                    shouldDisplay = false;
-                }
-            } else {
-                if (sessionTimes.length > 0) {
-                    blockSubtitles[0].textContent = `Welkom ${sessionTimes[0]}`;
-                    blockSubtitles[1].textContent = sessionTimes[1] ? `Take-off ${sessionTimes[1]}` : "";
-                    hasSessions = true;
-                } else {
-                    shouldDisplay = false;
-                }
+            blockSubtitles[0].textContent = details.schedule_label
+                || `Welkom ${details.welcome_time}`;
+            if (blockSubtitles[1]) {
+                blockSubtitles[1].textContent = details.takeoff_time
+                    ? `Take-off ${details.takeoff_time}`
+                    : '';
+                blockSubtitles[1].hidden = !details.takeoff_time;
             }
 
             block.style.display = shouldDisplay ? 'block' : 'none';
+            hasSessions = hasSessions || shouldDisplay;
+
+            if (!shouldDisplay && block.classList.contains('active')) {
+                block.classList.remove('active');
+                block.setAttribute('aria-pressed', 'false');
+                block.querySelector('.block-selection-status').textContent = 'Niet geselecteerd';
+                selectedSession = null;
+                document.querySelector('.button-container').style.display = 'none';
+                document.getElementById('chooseGuestsText').style.display = 'none';
+                document.getElementById('gaVerderButton').style.display = 'none';
+            }
 
             block.onclick = function () {
-                blocks.forEach(b => b.classList.remove('active'));
+                errorEl.textContent = '';
+                blocks.forEach(b => {
+                    b.classList.remove('active');
+                    b.setAttribute('aria-pressed', 'false');
+                    b.querySelector('.block-selection-status').textContent = 'Niet geselecteerd';
+                });
                 block.classList.add('active');
-                selectedSession = blockTitle.textContent.trim();
+                block.setAttribute('aria-pressed', 'true');
+                block.querySelector('.block-selection-status').textContent = 'Geselecteerd';
+                const nextSession = sessionName;
+                if (selectedDateGlobal !== storedDate || nextSession !== storedSession) {
+                    sessionStorage.removeItem('reservationExtras');
+                }
+                selectedSession = nextSession;
                 document.querySelector('.button-container').style.display = 'flex';
                 document.getElementById('chooseGuestsText').style.display = 'block';
                 document.getElementById('gaVerderButton').style.display = 'block';
@@ -120,6 +179,11 @@ document.addEventListener('DOMContentLoaded', function () {
         if (textBlock) {
             textBlock.style.display = hasSessions ? 'block' : 'none';
         }
+        const sessionsMessage = document.getElementById('sessionsMessage');
+        sessionsMessage.textContent = !hasSessions && selectedDateGlobal
+            ? 'Er zijn geen sessies op deze datum binnen de gekozen filter.'
+            : '';
+        sessionsMessage.hidden = hasSessions || !selectedDateGlobal;
     }
 
     function highlightSelectedDay(selectedDate) {
@@ -136,26 +200,59 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const menuFilter = document.getElementById('menu');
     menuFilter.addEventListener('change', function () {
-        const selectedDate = selectedDateGlobal || calendar.getDate().toISOString().split('T')[0];
-        updateSessions(selectedDate);
+        if (selectedDateGlobal) {
+            updateSessions(selectedDateGlobal);
+        }
     });
 
     const guestCountEl = document.getElementById('guestCountDisplay');
-    let guestCount = parseInt(guestCountEl.textContent, 10);
+    let guestCount = Number.isInteger(storedGuestCount) && storedGuestCount >= 1 && storedGuestCount <= maxGuests
+        ? storedGuestCount
+        : 1;
+    guestCountEl.textContent = guestCount;
+    const decreaseButton = document.getElementById('decreaseBtn');
+    const increaseButton = document.getElementById('increaseBtn');
+
+    function updateGuestButtons() {
+        decreaseButton.disabled = guestCount <= 1;
+        increaseButton.disabled = guestCount >= maxGuests;
+    }
+
+    updateGuestButtons();
 
     window.changeGuestCount = function (amount) {
-        guestCount = Math.min(8, Math.max(1, guestCount + amount));
+        guestCount = Math.min(maxGuests, Math.max(1, guestCount + amount));
         guestCountEl.textContent = guestCount;
+        updateGuestButtons();
     };
 
     const gaVerderButton = document.getElementById('gaVerderButton');
+
+    if (storedDate === initialDate) {
+        selectedDateGlobal = storedDate;
+        updateSessions(storedDate);
+        highlightSelectedDay(storedDate);
+        const restoredBlock = Array.from(document.querySelectorAll('.block')).find(block =>
+            block.dataset.sessionName === storedSession
+        );
+        if (restoredBlock && getComputedStyle(restoredBlock).display !== 'none') {
+            restoredBlock.classList.add('active');
+            restoredBlock.setAttribute('aria-pressed', 'true');
+            restoredBlock.querySelector('.block-selection-status').textContent = 'Geselecteerd';
+            selectedSession = storedSession;
+            document.querySelector('.button-container').style.display = 'flex';
+            document.getElementById('chooseGuestsText').style.display = 'block';
+            gaVerderButton.style.display = 'block';
+        }
+    }
+
     gaVerderButton.addEventListener('click', function () {
         if (!selectedDateGlobal) {
-            alert("Kies eerst een datum in de kalender!");
+            errorEl.textContent = 'Kies eerst een datum in de kalender.';
             return;
         }
         if (!selectedSession) {
-            alert("Kies een sessie!");
+            errorEl.textContent = 'Kies eerst een sessie.';
             return;
         }
 
@@ -163,8 +260,9 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('session').value = selectedSession;
         document.getElementById('guestCount').value = guestCount;
 
-        // We halen GEEN naam meer op via prompt
-        // De naam moet al via een verborgen input zijn ingevuld door PHP of sessie
+        sessionStorage.setItem('reservationDate', selectedDateGlobal);
+        sessionStorage.setItem('reservationSession', selectedSession);
+        sessionStorage.setItem('reservationGuestCount', String(guestCount));
 
         document.getElementById('reservation-form').submit();
     });
